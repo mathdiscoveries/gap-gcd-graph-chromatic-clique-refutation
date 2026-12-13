@@ -42,11 +42,15 @@ There are **zero** unformalized main theorems and **zero** atomic external hypot
      element, and exhaustive search confirms no smaller maximum exists). They are credited prior data,
      not a contribution of this package, and are not formalized in Lean (aside from `ω(D_14850) = 6` at
      `n = 14850`).
-3. **Minimality (`n = 4500` SAT check vs. `n = 14850` Lean certificate) and asymptotic growth:**
-   - The universal bound fails at `n = 4500` (SAT, two solvers, not DRAT-checked; 116-vertex,
-     1,029-edge core in `[2700, 4500]`, `omega(D_4500) = 6`, so by monotonicity it fails for every
-     `n` in `[4500, 15119]`); it is Lean-checked here at `n = 14850` (an optional Lean certificate
-     at `n = 4500` is deferred in this deposit). The value `n = 14850` is **not** claimed to be the
-     least counterexample — the least counterexample is unknown. Determining the exact least
-     counterexample, the exact value of `χ(D_14850)` in `[8, 14]`, the growth rate of `χ(D_n)`, and
-     whether `χ(D_n) - ω(D_n)` is unbounded all remain open.
+3. **Minimality (`n = 4500` unformalized SAT context vs. `n = 14850` Lean certificate) and asymptotic growth:**
+   - This Lean 4 package certifies failure of the universal bound at `n = 14850`. Separately,
+     outside Lean (summarized in the companion preprint and archive at
+     `https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation`; external
+     solver inputs and logs are not shipped in this standalone Lean package), the SAT solvers
+     CaDiCaL and Kissat both returned `UNSAT` (not DRAT-checked) for 7-coloring a 116-vertex,
+     1,029-edge induced core in `[2700, 4500]` while `omega(D_4500) = 6`; conditional on those
+     unformalized SAT results, monotonicity implies failure for every `n` in `[4500, 15119]` (an
+     optional Lean certificate at `n = 4500` is deferred in this deposit). The value `n = 14850` is
+     **not** claimed to be the least counterexample — the least counterexample is unknown.
+     Determining the exact least counterexample, the exact value of `χ(D_14850)` in `[8, 14]`, the
+     growth rate of `χ(D_n)`, and whether `χ(D_n) - ω(D_n)` is unbounded all remain open.

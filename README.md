@@ -3,7 +3,7 @@
 Pure-kernel Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization refuting the Vizing-type
 chromatic-clique bound $\chi(D_n) \le \omega(D_n) + 1$ for the Gap-GCD graph $D_n$ at $n = 14850$.
 
-> **Disclosure:** Generated and machine-checked by AI systems. No human mathematician has yet refereed the proof.
+> **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
 ## Results (4 of 4 Compared Theorems)
 
@@ -29,12 +29,15 @@ All 4 compared theorems are closed (0-binder) propositions proved with `0 sorry`
 `Quot.sound`) only. Together with an unformalized $2$-adic valuation coloring observation
 ($\chi(D_n) \le \lfloor \log_2 n \rfloor + 1$), this places **$\chi(D_{14850}) \in [8, 14]$**.
 
-**Counterexample minimality:** Granting the unformalized external SAT checks (two solvers, not
-DRAT-checked; 116-vertex core in `[2700, 4500]`, `omega(D_4500) = 6`), the bound already fails at
-`n = 4500` and hence for every `n` in `[4500, 15119]`; our Lean 4 proof certifies failure at
-`n = 14850`. The number `14850` is **not** claimed to be the least counterexample — the least
-counterexample is unknown. See `GapGcdGraph/BARRIERS.md` for all unformalized contextual remarks
-and open questions.
+**Counterexample minimality:** Our Lean 4 proof certifies failure at `n = 14850`; `14850` is
+**not** claimed to be the least counterexample, and the least counterexample is unknown.
+Separately, outside Lean (summarized in the companion preprint and archive at
+`https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation`; external solver
+logs are not shipped in this standalone Lean package), the SAT solvers CaDiCaL and Kissat both
+returned `UNSAT` (not DRAT-checked) for 7-coloring a 116-vertex, 1,029-edge induced core inside
+`[2700, 4500]` while `omega(D_4500) = 6`; conditional on those unformalized SAT results, the
+bound already fails at `n = 4500` and hence for every `n` in `[4500, 15119]`. See
+`GapGcdGraph/BARRIERS.md` for all unformalized contextual remarks and open questions.
 
 ## Prior Work and Credit
 
@@ -90,15 +93,26 @@ and open questions.
 - `GapGcdGraph/Basic.lean`: self-contained pure-kernel proofs of all 4 theorems via `decide +kernel`.
 - `GapGcdGraph/Sanity.lean`: affirmative and negative adjacency/coloring tests on $D_2$ and $D_4$.
 - `GapGcdGraph/Verify.lean`: `#print axioms` audit over all 4 public theorems in `GapGcdGraph`.
+- `GapGcdGraph/receipt.json`: recorded receipt from the completed local Lean 4 kernel build,
+  axiom audit, and local `Challenge`/`Solution` specification audit.
 - `GapGcdGraph/BARRIERS.md`: explicit record of unformalized contextual remarks and open questions.
 - `GapGcdGraph/fidelity.json`: statement-fidelity mapping against the archived informal claims (`https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation`).
 - `formalization.yaml`: package metadata (`v0.4`).
 
 ## Verification & Building
 
-- **Axioms:** `propext`, `Classical.choice`, `Quot.sound` only; `0 sorry` outside `Challenge.lean`,
-  `0 native_decide`, `autoImplicit = false`, `relaxedAutoImplicit = false`.
+- **Completed local audit:** `GapGcdGraph/receipt.json` records the completed local Lean 4.35.0
+  kernel build, `#print axioms` audit (`propext`, `Classical.choice`, `Quot.sound` only; `0 sorry`
+  outside `Challenge.lean`, `0 native_decide`, `autoImplicit = false`,
+  `relaxedAutoImplicit = false`), sanity checks (`GapGcdGraph/Sanity.lean`), and local
+  `Challenge`/`Solution` specification audit.
+- **Configured Palomar Comparator check:** `comparator.json` and
+  `.github/workflows/palomar-preflight.yml` configure independent Palomar Comparator verification
+  for the Palomar submission pipeline; no Palomar Comparator acceptance report is pinned for this
+  commit.
 - **Archive:** `https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation`
+
+To reproduce the local Lean 4 build and axiom check:
 
 ```bash
 lake exe cache get
@@ -106,8 +120,8 @@ lake build GapGcdGraph Challenge Solution GapGcdGraph.Sanity
 lake env lean GapGcdGraph/Verify.lean
 ```
 
-To replay the independent `Challenge`/`Solution` kernel equivalence check, invoke the external
-Palomar `comparator` binary against `comparator.json` in this directory (for example,
-`comparator comparator.json`).
+To run an independent `Challenge`/`Solution` kernel equivalence check locally with the external
+Palomar `comparator` binary against the configured manifest, invoke `comparator comparator.json`
+in this directory.
 
 Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.
