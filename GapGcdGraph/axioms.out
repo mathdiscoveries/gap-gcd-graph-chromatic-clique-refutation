@@ -1,0 +1,4 @@
+'GapGcdGraph.clique6_14850' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapGcdGraph.cliqueFree7_14850' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapGcdGraph.not_colorable_14850' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ' depends on axioms: [propext, Classical.choice, Quot.sound]

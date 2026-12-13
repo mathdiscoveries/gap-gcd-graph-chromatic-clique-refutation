@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GapGcdGraph.clique6_14850",
+    "GapGcdGraph.cliqueFree7_14850",
+    "GapGcdGraph.not_colorable_14850",
+    "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

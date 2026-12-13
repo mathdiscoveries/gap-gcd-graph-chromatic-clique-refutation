@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of the Chromatic-Clique Bound chi(D_n) <= omega(D_n) + 1 for Gap-GCD Graphs"
+  description: "For every integer n >= 1, let D_n be the simple graph on {1, 2, ..., n} where distinct vertices u and v are adjacent if and only if gcd(u, v) = |u - v|. Cliques of D_n are Heath-Brown's special sets (stated in Hildebrand 1987, Section 2, Lemma 1; OEIS A221279), whose OEIS A213918 (2013) example sets for sizes 1 through 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120. This pure-kernel Lean 4 package disproves chi(D_n) <= omega(D_n) + 1 at n = 14850: D_14850 has a 6-clique (clique6_14850), is 7-clique-free (cliqueFree7_14850; omega = 6), and has no proper 7-coloring (not_colorable_14850; chi(D_14850) in [8, 14], upper bound unformalized via 2-adic valuation), proving not_gapGcdGraph_chromatic_le_clique_succ. The least counterexample is unknown; n = 14850 is Lean-checked, while unformalized dual-solver SAT checks fail at n = 4500. All 4 compared theorems are proved with standard axioms only, zero sorry, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C15", "05C69", "11A05", "68V20"]
+
+sources:
+  - title: "Chromatic-Clique Separation in Two Divisibility-Defined Integer Graph Families"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
+    type: paper
+    location: "https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion preprint and archive page (formalizes all 4 primary D_n theorems, Theorems 1-4). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "OEIS A213918: Smallest possible element of a set of n positive integers with |s_i - s_j| = gcd(s_i, s_j)"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A213918"
+    type: other
+    location: "https://oeis.org/A213918"
+    relationship: background
+    author_endorsement: n/a
+    note: "Full entry read (2013). Such sets are cliques of D_n; the entry's example sets for n <= 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120 (matching the clique thresholds of D_n)."
+  - title: "OEIS A221279: Smallest tau-value of a special set (in the sense of Heath-Brown) with n elements"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A221279"
+    type: other
+    location: "https://oeis.org/A221279"
+    relationship: background
+    author_endorsement: n/a
+    note: "Full entry read. Connects cliques of D_n to Heath-Brown's special sets (which exist for every size n, so omega(D_n) is unbounded)."
+  - title: "The divisor function at consecutive integers"
+    authors:
+      - "Adolf Hildebrand"
+    id: "https://doi.org/10.2140/pjm.1987.129.307"
+    type: paper
+    location: "https://msp.org/pjm/1987/129-2/p06.xhtml"
+    relationship: background
+    author_endorsement: n/a
+    note: "Pacific J. Math. 129 (1987), 307-319 (open-access PDF read directly; Zbl 0591.10035). Section 2, Lemma 1 (p. 309) states Heath-Brown's Key Lemma on arbitrarily large special sets."
+  - title: "Obstructions to coloring arithmetic graphs"
+    authors:
+      - "Lujia Wang"
+      - "Ruihua Wang"
+    id: "https://arxiv.org/abs/2609.15081"
+    type: paper
+    location: "https://arxiv.org/abs/2609.15081"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2609.15081 (2026; full text read). Refutes chi(B_n) = n on the sibling gcd-defined arithmetic graph B_n (a ~ b iff a != b and max(a, b)/gcd(a, b) <= n) via chi(B_205) = 206 (Theorems 1.1 and 4.1)."
+  - title: "From the 1-2-3 conjecture to the Riemann hypothesis"
+    authors:
+      - "Jaroslaw Grytczuk"
+    id: "https://doi.org/10.1016/j.ejc.2020.103213"
+    type: paper
+    location: "https://arxiv.org/abs/2003.02887"
+    relationship: background
+    author_endorsement: n/a
+    note: "European J. Combin. 91 (2021), 103213; author's open-access preprint arXiv:2003.02887v1 read in full (published-edition correspondence not checked). Section 3.3 surveys the sibling arithmetic graphs B_k and Conjecture 9."
+  - title: "Coloring the n-Smooth Numbers with n Colors"
+    authors:
+      - "Andres Eduardo Caicedo"
+      - "Thomas A. C. Chartier"
+      - "Peter Pal Pach"
+    id: "https://doi.org/10.37236/8492"
+    type: paper
+    location: "https://doi.org/10.37236/8492"
+    relationship: background
+    author_endorsement: n/a
+    note: "Electron. J. Combin. 28(1) (2021), #P1.34 (published open-access PDF read in full). Studies n-satisfactory colorings on n-smooth numbers and the sibling graph G_n / B_n (Section 1.3)."
+  - title: "On chromatic number of graphs and set-systems"
+    authors:
+      - "Pál Erdős"
+      - "András Hajnal"
+    id: "https://doi.org/10.1007/BF02020444"
+    type: paper
+    location: "https://doi.org/10.1007/BF02020444"
+    relationship: background
+    author_endorsement: n/a
+    note: "Acta Math. Acad. Sci. Hungar. 17 (1966), 61-99 (open-access PDF from the Renyi Institute Erdos archive read in full). Companion manuscript shift-graph and high-chromatic-graph background (Section 7, Theorem 7.4)."
+  - title: "On chromatic number of infinite graphs"
+    authors:
+      - "Pál Erdős"
+      - "András Hajnal"
+    id: "https://zbmath.org/0164.24803"
+    type: paper
+    location: "https://zbmath.org/0164.24803"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theory of Graphs, Proc. Colloq. Tihany 1966 (1968), 83-98, Zbl 0164.24803 (open-access PDF from the Renyi Institute Erdos archive read in full). Companion manuscript shift-graph background (Section 3, Theorem 2)."
+  - title: "On directed local chromatic number, shift graphs, and Borsuk-like graphs"
+    authors:
+      - "Gabor Simonyi"
+      - "Gabor Tardos"
+    id: "https://doi.org/10.1002/jgt.20494"
+    type: paper
+    location: "https://arxiv.org/abs/0906.2897"
+    relationship: background
+    author_endorsement: n/a
+    note: "J. Graph Theory 66 (2011), 65-82; author's open-access preprint arXiv:0906.2897v1 read in full (published-edition correspondence not checked). Companion manuscript shift-graph background (Section 3, Definition 5 and Theorem 7)."
+  - title: "Hasse diagrams with large chromatic number"
+    authors:
+      - "Andrew Suk"
+      - "Istvan Tomon"
+    id: "https://arxiv.org/abs/2001.09901"
+    type: paper
+    location: "https://arxiv.org/abs/2001.09901"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bull. London Math. Soc. 53 (2021), 747-758; author's open-access preprint arXiv:2001.09901v1 read in full (published-edition correspondence not checked). Companion manuscript order-defined triangle-free graph background (Theorems 1-3)."
+
+related_formalizations: []
+
+status:
+  scope: "Disproves the Vizing-type chromatic-clique bound chi(D_n) <= omega(D_n) + 1 for the Gap-GCD graph D_n at n = 14850, k = 6 in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0). All 4 compared declarations in Challenge.lean / Solution.lean / comparator.json (clique6_14850, cliqueFree7_14850, not_colorable_14850, not_gapGcdGraph_chromatic_le_clique_succ) are proved unconditionally across 4 audited public theorems in GapGcdGraph/Verify.lean using decide +kernel, zero sorry outside Challenge.lean's 4 intentional specification placeholders, zero native_decide, and standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems posed the bound on D_n, constructed the n = 14850 witness and DSATUR refutation tape, wrote the Lean 4 formalization, and performed automated statement-fidelity checks (specific AI model identities/versions for original discovery and raw prompt transcripts are unrecorded in the standalone public release); mechanical proof checking was performed by the Lean 4 kernel (lake build, decide +kernel certificate replay, GapGcdGraph/Verify.lean axiom checks, and GapGcdGraph/Sanity.lean checks) and Palomar Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems posed the bound on D_n, constructed the n = 14850 witness and DSATUR refutation tape, packaged the standalone Lean 4 library, and ran automated statement-fidelity checks."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery, certificate generation, Lean 4 formalization, and automated statement-fidelity checks (specific AI model identities/versions and raw prompt transcripts are unrecorded in the standalone public release); the Lean 4 kernel (lake build, decide +kernel replay, GapGcdGraph/Verify.lean, GapGcdGraph/Sanity.lean) and Palomar Comparator perform mechanical checking. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "PosVert n is the subtype {u : Nat // 1 <= u ∧ u <= n}. Adjacency casts both u.1 and v.1 explicitly to Int before subtracting and taking Int.natAbs ((u.1 : Int) - (v.1 : Int)), avoiding truncating natural subtraction. The explicit 6-clique {10080, 10368, 10560, 10584, 10752, 10800} and n = 14850, k = 6 instantiation witness the existential and negated-universal signatures inside GapGcdGraph/Basic.lean."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Mechanically verified by a full-kernel Lean 4.35.0 build (4 of 4 compared theorems in Solution.lean / comparator.json, 4 explicitly listed public theorems in GapGcdGraph/Verify.lean, zero sorry outside Challenge.lean's 4 specification stubs, zero native_decide, standard axioms only). An automated statement-fidelity assessment recorded in GapGcdGraph/fidelity.json examined all 4 formal theorem statements, the Trusted Definition Surface definitions (PosVert, gapGcdGraph), the 4 affirmative and negative calibration checks in GapGcdGraph/Sanity.lean, and the signed-off operator/footgun check on gapGcdGraph (signed integer subtraction inside Int.natAbs), mapping each formal Lean statement against its informal mathematical statement and confirming 4 of 4 exact alignment with 0 blocking defects. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "GapGcdGraph"
+  theorems:
+    - name: "clique6_14850"
+      informal: "The Gap-GCD graph D_14850 on {1, ..., 14850} contains a 6-clique, so omega(D_14850) >= 6."
+    - name: "cliqueFree7_14850"
+      informal: "The Gap-GCD graph D_14850 on {1, ..., 14850} is 7-clique-free (CliqueFree 7), so omega(D_14850) <= 6."
+    - name: "not_colorable_14850"
+      informal: "The Gap-GCD graph D_14850 on {1, ..., 14850} admits no proper 7-coloring, so chi(D_14850) >= 8."
+    - name: "not_gapGcdGraph_chromatic_le_clique_succ"
+      informal: "It is false that for every natural number n >= 1 and natural number k, D_n being (k + 1)-clique-free implies D_n admits a proper (k + 1)-coloring."

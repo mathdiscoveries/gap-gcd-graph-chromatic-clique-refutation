@@ -1,0 +1,55 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "GapGcdGraph.PosVert",
+      "type": "ℕ → Type",
+      "value": "fun (n : ℕ) => { u : ℕ // 1 ≤ u ∧ u ≤ n }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℤ"
+          ],
+          "name": "GapGcdGraph.gapGcdGraph.eq_1",
+          "statement": "∀ (n : ℕ), GapGcdGraph.gapGcdGraph n = { Adj := fun (u v : GapGcdGraph.PosVert n) => u ≠ v ∧ (↑u : ℕ).gcd (↑v : ℕ) = ((↑(↑u : ℕ) : ℤ) - (↑(↑v : ℕ) : ℤ)).natAbs, symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "GapGcdGraph.gapGcdGraph",
+      "type": "(n : ℕ) → SimpleGraph (GapGcdGraph.PosVert n)",
+      "value": "fun (n : ℕ) =>\n  { Adj := fun (u v : GapGcdGraph.PosVert n) => u ≠ v ∧ (↑u).gcd ↑v = (↑↑u - ↑↑v).natAbs, symm := ⋯, loopless := ⋯ }",
+      "value_typed": "fun (n : ℕ) =>\n  {\n    Adj := fun (u v : GapGcdGraph.PosVert n) =>\n      u ≠ v ∧ (↑u : ℕ).gcd (↑v : ℕ) = ((↑(↑u : ℕ) : ℤ) - (↑(↑v : ℕ) : ℤ)).natAbs,\n    symm := ⋯, loopless := ⋯ }"
+    }
+  ],
+  "footguns": [],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "GapGcdGraph.clique6_14850",
+      "statement": "∃ (s : Finset (GapGcdGraph.PosVert 14850)), (GapGcdGraph.gapGcdGraph 14850).IsNClique 6 s",
+      "statement_sha256": "0cf3eead590674adb4e6acc04a11e65ee4d109a4cdeec6449d9a01626328f4cd"
+    },
+    {
+      "name": "GapGcdGraph.cliqueFree7_14850",
+      "statement": "(GapGcdGraph.gapGcdGraph 14850).CliqueFree 7",
+      "statement_sha256": "327482f3c9a60fbe60ca3ee56fe03d90a04d754dc7a5edbdee71b7cc68d7f440"
+    },
+    {
+      "name": "GapGcdGraph.not_colorable_14850",
+      "statement": "¬Nonempty ((GapGcdGraph.gapGcdGraph 14850).Coloring (Fin 7))",
+      "statement_sha256": "0301b157c997e9b4fae0bebcdb22c8409e3f25aefe49f72683adf0e5261dea66"
+    },
+    {
+      "name": "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ",
+      "statement": "¬∀ (n k : ℕ), 1 ≤ n → (GapGcdGraph.gapGcdGraph n).CliqueFree (k + 1) → Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (k + 1)))",
+      "statement_sha256": "61acdedb960ba9d46bf42b825576a96e1a269c41730166f207904f12cbbf6caf"
+    }
+  ]
+}

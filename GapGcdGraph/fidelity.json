@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "target": "GapGcdGraph",
+  "spec_module": "Challenge",
+  "discipline": "pure-math",
+  "sources_sha256": "2f9eecfda1c661366fa997101a63141794ff9c6152f00f42ac555973829b1990",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "file": "Challenge.lean",
+      "line": 34,
+      "declaration": "GapGcdGraph.gapGcdGraph",
+      "snippet": "Adj u v := u ≠ v ∧ Nat.gcd u.1 v.1 = Int.natAbs ((u.1 : ℤ) - (v.1 : ℤ))",
+      "signed_off": true,
+      "justification": "The packet value_typed and eq_1 put both projected naturals in ℤ before subtraction. Both cast_targets lists say Nat.cast : ℕ → ℤ. Int.natAbs then takes the magnitude of the signed difference. The adjacency clause is identical to upstream line 28. For u = 2 and v = 4 the difference is −2 and its magnitude is 2, giving the edge required by the D_4 triangle."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "clique6_14850",
+      "id": "clique6_14850",
+      "is_main": true,
+      "informal_statement": "The Gap-GCD graph `D_14850` on `{1, ..., 14850}` contains a `6`-clique (`∃ s : Finset (PosVert 14850), (gapGcdGraph 14850).IsNClique 6 s`), so its clique number satisfies `omega(D_14850) >= 6`.",
+      "lean_theorem": "GapGcdGraph.clique6_14850",
+      "lean_statement_sha256": "0cf3eead590674adb4e6acc04a11e65ee4d109a4cdeec6449d9a01626328f4cd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "IsNClique 6 s asserts pairwise adjacency and cardinality exactly six. Finset elements are distinct vertices in the inclusive interval. This gives the claimed lower bound, and the rendering expands adjacency correctly."
+    },
+    {
+      "claim_id": "cliqueFree7_14850",
+      "id": "cliqueFree7_14850",
+      "is_main": true,
+      "informal_statement": "The Gap-GCD graph `D_14850` on `{1, ..., 14850}` is `7`-clique-free (`CliqueFree 7`), so its clique number satisfies `omega(D_14850) <= 6`.",
+      "lean_theorem": "GapGcdGraph.cliqueFree7_14850",
+      "lean_statement_sha256": "327482f3c9a60fbe60ca3ee56fe03d90a04d754dc7a5edbdee71b7cc68d7f440",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "CliqueFree 7 excludes every seven-element clique. On this finite graph that is equivalent to every seven-element set having a nonedge, and to clique number at most six, since every larger clique contains seven vertices."
+    },
+    {
+      "claim_id": "not_colorable_14850",
+      "id": "not_colorable_14850",
+      "is_main": true,
+      "informal_statement": "The Gap-GCD graph `D_14850` on `{1, ..., 14850}` admits no proper `7`-coloring (`¬ Nonempty ((gapGcdGraph 14850).Coloring (Fin 7))`), so its chromatic number satisfies `chi(D_14850) >= 8`.",
+      "lean_theorem": "GapGcdGraph.not_colorable_14850",
+      "lean_statement_sha256": "0301b157c997e9b4fae0bebcdb22c8409e3f25aefe49f72683adf0e5261dea66",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "A coloring with Fin 7 labels is a proper assignment with seven available labels, with no surjectivity requirement. Its nonexistence means every assignment has a monochromatic edge. Any coloring using fewer labels embeds into Fin 7, giving the stated lower bound of eight."
+    },
+    {
+      "claim_id": "not_gapGcdGraph_chromatic_le_clique_succ",
+      "id": "not_gapGcdGraph_chromatic_le_clique_succ",
+      "is_main": true,
+      "informal_statement": "The Vizing-type chromatic-clique bound conjecture `ZT02` is false: it is not true that for every natural number `n >= 1` and natural number `k`, `D_n` being `(k + 1)`-clique-free implies `D_n` admits a proper `(k + 1)`-coloring.",
+      "lean_theorem": "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ",
+      "lean_statement_sha256": "61acdedb960ba9d46bf42b825576a96e1a269c41730166f207904f12cbbf6caf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "nonvacuous_witness": "",
+      "justification": "Negation scopes over both natural-number quantifiers and the implications from positivity and clique-freeness to colorability. The same k + 1 occurs in both places. The rendering preserves the full upstream proposition under that single negation."
+    }
+  ],
+  "shipped_source_files": 5
+}

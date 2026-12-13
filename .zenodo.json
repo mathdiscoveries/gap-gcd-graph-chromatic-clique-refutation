@@ -1,0 +1,91 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Disproof of the Chromatic-Clique Bound chi(D_n) <= omega(D_n) + 1 for Gap-GCD Graphs",
+  "description": "For every integer n >= 1, let D_n be the simple graph on {1, 2, ..., n} where distinct vertices u and v are adjacent if and only if gcd(u, v) = |u - v|. Cliques of D_n are Heath-Brown's special sets (stated in Hildebrand 1987, Section 2, Lemma 1; OEIS A221279), whose OEIS A213918 (2013) example sets for sizes 1 through 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120. This pure-kernel Lean 4 package disproves chi(D_n) <= omega(D_n) + 1 at n = 14850: D_14850 has a 6-clique (clique6_14850), is 7-clique-free (cliqueFree7_14850; omega = 6), and has no proper 7-coloring (not_colorable_14850; chi(D_14850) in [8, 14], upper bound unformalized via 2-adic valuation), proving not_gapGcdGraph_chromatic_le_clique_succ. The least counterexample is unknown; n = 14850 is Lean-checked, while unformalized dual-solver SAT checks fail at n = 4500. All 4 compared theorems are proved with standard axioms only, zero sorry, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "math.CO",
+    "number theory",
+    "math.NT",
+    "graph coloring",
+    "MSC 2020: 05C15",
+    "MSC 2020: 05C69",
+    "MSC 2020: 11A05",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A213918",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A221279",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1987.129.307",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.15081",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.ejc.2020.103213",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2003.02887",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/8492",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/BF02020444",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/jgt.20494",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/0906.2897",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2001.09901",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}
