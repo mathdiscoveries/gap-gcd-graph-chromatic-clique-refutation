@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.NT"]
-  msc2020: ["05C15", "05C69", "11A05", "68V20"]
+  msc2020: ["05C15", "05C69", "11A05"]
 
 sources:
   - title: "Chromatic-Clique Separation in Two Divisibility-Defined Integer Graph Families"

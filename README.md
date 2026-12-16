@@ -92,7 +92,7 @@ bound already fails at `n = 4500` and hence for every `n` in `[4500, 15119]`. Se
 - `GapGcdGraph/Defs.lean`: `PosVert` and `gapGcdGraph`.
 - `GapGcdGraph/Basic.lean`: self-contained pure-kernel proofs of all 4 theorems via `decide +kernel`.
 - `GapGcdGraph/Sanity.lean`: affirmative and negative adjacency/coloring tests on $D_2$ and $D_4$.
-- `GapGcdGraph/Verify.lean`: `#print axioms` audit over all 4 public theorems in `GapGcdGraph`.
+- `GapGcdGraph/Verify.lean`: `#print axioms` audit over the 4 explicitly listed compared theorems in `GapGcdGraph` (the 4 sanity theorems in `GapGcdGraph/Sanity.lean` are not separately queried).
 - `GapGcdGraph/receipt.json`: recorded receipt from the completed local Lean 4 kernel build,
   axiom audit, and local `Challenge`/`Solution` specification audit.
 - `GapGcdGraph/BARRIERS.md`: explicit record of unformalized contextual remarks and open questions.
