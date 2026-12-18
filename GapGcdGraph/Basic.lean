@@ -7,7 +7,16 @@ Authors: Tyler B. Hughes
 -/
 
 public import GapGcdGraph.Defs
-import Mathlib
+public import Mathlib.Data.Nat.Log
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Data.Nat.Bitwise
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Ring
 
 @[expose] public section
 
@@ -25,7 +34,7 @@ We prove the exact negation of the conjecture at counterexample `(n = 14850, k =
 
 namespace GapGcdGraph
 
-namespace DisproofZT02
+namespace DisproofCore
 
 /- ## Part 1: Pure-Kernel `CliqueFree 7` for `D_14850` via Reciprocal Quotient Reduction -/
 
@@ -120,13 +129,13 @@ private theorem mem_addAllDivs_of_le (n k f : Nat) (acc : List Nat) (m d : Nat)
       have hnot_gt : ¬ (k * k > n) := by
         have : k * k ≤ m * m := Nat.mul_le_mul hm_ge hm_ge
         omega
-      rw [if_neg hnot_gt]
+      rw [ite_eq_right hnot_gt]
       by_cases hkm : k = m
       · subst hkm
         have hmod : (n % k == 0) = true := by
           rw [beq_iff_eq]
           exact Nat.mod_eq_zero_of_dvd hm_dvd
-        rw [if_pos hmod]
+        rw [ite_eq_left hmod]
         apply mem_addAllDivs_acc
         rcases hd_eq with rfl | rfl
         · split
@@ -138,7 +147,7 @@ private theorem mem_addAllDivs_of_le (n k f : Nat) (acc : List Nat) (m d : Nat)
             · exact List.mem_cons_of_mem _ (List.mem_cons_self ..)
             · exact List.mem_cons_self ..
           · have hne : (n / k != k) = true := by simp [hqk]
-            rw [if_pos hne]
+            rw [ite_eq_left hne]
             exact List.mem_cons_self ..
       · split
         · exact ih (k + 1) _ (by omega) (by omega)
@@ -194,7 +203,7 @@ private theorem mem_collectInner_of_mem (m1 g : Nat) (ds a : List Nat) (diff : N
       rcases List.mem_cons.mp hdiff with rfl | hmem
       · have hcond : (decide (m1 + g * diff ≤ 14850) && decide (Nat.lcm m1 (m1 + g * diff) ≤ 14850)) = true := by
           simp [hle, hlcm]
-        rw [if_pos hcond]
+        rw [ite_eq_left hcond]
         exact mem_collectInner_acc m1 g rest _ _ (List.mem_cons_self ..)
       · split
         · exact ih _ hmem
@@ -277,7 +286,7 @@ private theorem hasLcmClique_of_subset (v : Nat) (hv1 : 1 ≤ v) (hv2 : v ≤ 14
         rw [← hlen]
         exact nodup_length_le_of_subset hnd hsub
       unfold hasLcmClique
-      rw [if_neg (by omega : ¬ ds.length < k + 1)]
+      rw [ite_eq_right (by omega : ¬ ds.length < k + 1)]
       induction ds generalizing C with
       | nil => simp at hlen_le
       | cons a rest ih =>
@@ -288,7 +297,7 @@ private theorem hasLcmClique_of_subset (v : Nat) (hv1 : 1 ≤ v) (hv2 : v ≤ 14
             left
             have hL2v : Nat.lcm L a ∣ v := Nat.lcm_dvd hLv (hdvdv a ha)
             have hL2_le : Nat.lcm L a ≤ 14850 := le_trans (Nat.le_of_dvd hv1 hL2v) hv2
-            rw [if_pos hL2_le]
+            rw [ite_eq_left hL2_le]
             let C' := C.erase a
             have hnd' : C'.Nodup := hnd.erase a
             have hlen' : C'.length = k := by
@@ -310,7 +319,7 @@ private theorem hasLcmClique_of_subset (v : Nat) (hv1 : 1 ≤ v) (hv2 : v ≤ 14
             have hf_len : k ≤ (rest.filter (fun b => mAdj a b && decide (Nat.lcm (Nat.lcm L a) b ≤ 14850))).length := by
               rw [← hlen']
               exact nodup_length_le_of_subset hnd' hsub'
-            rw [if_neg (by omega : ¬ (rest.filter _).length < k)]
+            rw [ite_eq_right (by omega : ¬ (rest.filter _).length < k)]
             have hdvdv' : ∀ x ∈ C', x ∣ v := fun x hx => hdvdv x (List.mem_of_mem_erase hx)
             have hadj' : ∀ x ∈ C', ∀ y ∈ C', x ≠ y → mAdj x y = true := fun x hx y hy hne =>
               hadj x (List.mem_of_mem_erase hx) y (List.mem_of_mem_erase hy) hne
@@ -566,10 +575,10 @@ private theorem cliqueFree7_14850 : (gapGcdGraph 14850).CliqueFree 7 := by
     have hy_ms : y ∈ ms := Finset.mem_of_mem_erase (Finset.mem_toList.mp hy)
     unfold mAdj
     by_cases hlt : x < y
-    · rw [if_pos hlt, beq_iff_eq]
+    · rw [ite_eq_left hlt, beq_iff_eq]
       exact Nat.mod_eq_zero_of_dvd (hpair_m x hx_ms y hy_ms hlt)
     · have hgt : y < x := by omega
-      rw [if_neg hlt, if_pos hgt, beq_iff_eq]
+      rw [ite_eq_right hlt, ite_eq_left hgt, beq_iff_eq]
       exact Nat.mod_eq_zero_of_dvd (hpair_m y hy_ms x hx_ms hgt)
   have hchk := checkM1_all m1 hm1_ge2 hm1_le
   unfold checkM1 at hchk
@@ -1052,13 +1061,13 @@ private theorem checkTape_sound {f : Fin 66 → Fin 7}
             · exact Or.inl rfl
             · exact Or.inr h
           by_cases h1 : op < 66
-          · rw [if_pos h1, Bool.and_eq_true] at hchk
+          · rw [ite_eq_left h1, Bool.and_eq_true] at hchk
             rcases hTcases with rfl | hTin
             · exact not_dead_of_valid hTval ⟨op, h1⟩ hchk.1
             · exact ih stack' hchk.2 ⟨T, hTin, hTval⟩
-          · rw [if_neg h1] at hchk
+          · rw [ite_eq_right h1] at hchk
             by_cases h2 : op < 528
-            · rw [if_pos h2, Bool.and_eq_true] at hchk
+            · rw [ite_eq_left h2, Bool.and_eq_true] at hchk
               let u : Fin 66 := ⟨(op - 66) / 7, by omega⟩
               let c : Nat := (op - 66) % 7
               have hc : c < 7 := Nat.mod_lt _ (by omega)
@@ -1069,9 +1078,9 @@ private theorem checkTape_sound {f : Fin 66 → Fin 7}
                   exact validState_or hTval (validState_adj7 hf u)
                 exact ih _ hchk.2 ⟨_, List.mem_cons_self .., hS'⟩
               · exact ih _ hchk.2 ⟨T, List.mem_cons_of_mem _ hTin, hTval⟩
-            · rw [if_neg h2] at hchk
+            · rw [ite_eq_right h2] at hchk
               by_cases h3 : op < 990
-              · rw [if_pos h3] at hchk
+              · rw [ite_eq_left h3] at hchk
                 let u : Fin 66 := ⟨(op - 528) / 7, by omega⟩
                 let c : Nat := (op - 528) % 7
                 have hc : c < 7 := Nat.mod_lt _ (by omega)
@@ -1085,13 +1094,13 @@ private theorem checkTape_sound {f : Fin 66 → Fin 7}
                       validState_forbid hTval u c hc hfc
                     exact ih _ hchk ⟨_, List.mem_cons_of_mem _ (List.mem_cons_self ..), hS'⟩
                 · exact ih _ hchk ⟨T, List.mem_cons_of_mem _ (List.mem_cons_of_mem _ hTin), hTval⟩
-              · rw [if_neg h3] at hchk; simp at hchk
+              · rw [ite_eq_right h3] at hchk; simp at hchk
 
 private def hPosVert (i : Fin 66) : PosVert 14850 :=
   ⟨hVerts.getD i.1 0, by
     have hi : i.1 < hVerts.length := by rw [hVerts_len]; exact i.2
     have hmem : hVerts.getD i.1 0 ∈ hVerts := by
-      rw [List.getD_eq_getElem _ _ hi]
+      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]
       exact List.getElem_mem hi
     have hb := List.all_eq_true.mp hVerts_bounds _ hmem
     simp only [Bool.and_eq_true, decide_eq_true_eq] at hb
@@ -1198,20 +1207,20 @@ private theorem clique6_14850 :
     exact edgeAdj_sound hedge
   · rw [Finset.card_image_of_injective _ hf_inj, Finset.card_fin]
 
-end DisproofZT02
+end DisproofCore
 
-/-- `D_14850` contains a `6`-clique (`ω(D_14850) ≥ 6`): `{10080, 10368, 10560, 10584, 10752, 10800}`. -/
+/-- Supporting witness lemma: `D_14850` contains a `6`-clique (`ω(D_14850) ≥ 6`): `{10080, 10368, 10560, 10584, 10752, 10800}`. -/
 theorem clique6_14850 :
     ∃ s : Finset (PosVert 14850), (gapGcdGraph 14850).IsNClique 6 s :=
-  DisproofZT02.clique6_14850
+  DisproofCore.clique6_14850
 
 /-- `D_14850` is `7`-clique-free (`ω(D_14850) ≤ 6`). -/
 theorem cliqueFree7_14850 : (gapGcdGraph 14850).CliqueFree 7 :=
-  DisproofZT02.cliqueFree7_14850
+  DisproofCore.cliqueFree7_14850
 
 /-- `D_14850` admits no proper `7`-coloring (`χ(D_14850) ≥ 8`). -/
 theorem not_colorable_14850 : ¬ Nonempty ((gapGcdGraph 14850).Coloring (Fin 7)) :=
-  DisproofZT02.not_colorable_14850
+  DisproofCore.not_colorable_14850
 
 /--
 **Disproof of `gapGcdGraph_chromatic_le_clique_succ`.**
@@ -1222,6 +1231,148 @@ theorem not_gapGcdGraph_chromatic_le_clique_succ :
     ¬ (∀ (n k : ℕ), 1 ≤ n → (gapGcdGraph n).CliqueFree (k + 1) →
         Nonempty ((gapGcdGraph n).Coloring (Fin (k + 1)))) := by
   intro h
-  exact DisproofZT02.not_colorable_14850 (h 14850 6 (by omega) DisproofZT02.cliqueFree7_14850)
+  exact DisproofCore.not_colorable_14850 (h 14850 6 (by omega) DisproofCore.cliqueFree7_14850)
+
+/-! ## Part 3: Elementary Two-Adic Valuation Coloring Upper Bound (`χ(D_n) ≤ ⌊log_2 n⌋ + 1`) -/
+
+/-- Elementary 2-adic valuation on natural numbers (`v2 0 = 0`). -/
+private def v2 (n : ℕ) : ℕ :=
+  if h : n = 0 then 0
+  else if n % 2 = 0 then v2 (n / 2) + 1
+  else 0
+termination_by n
+decreasing_by omega
+
+private lemma v2_pow_dvd (n : ℕ) : 2 ^ v2 n ∣ n := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    by_cases h0 : n = 0
+    · subst h0; simp [v2]
+    · by_cases h2 : n % 2 = 0
+      · rw [v2, dite_eq_right h0, ite_eq_left h2]
+        have hd := ih (n / 2) (by omega)
+        have heq : 2 * (n / 2) = n := by omega
+        rw [Nat.pow_succ']
+        have hmul := Nat.mul_dvd_mul_left 2 hd
+        rwa [heq] at hmul
+      · rw [v2, dite_eq_right h0, ite_eq_right h2]
+        simp
+
+private lemma v2_le_log {n : ℕ} (hn : 1 ≤ n) : v2 n ≤ Nat.log 2 n :=
+  Nat.le_log_of_pow_le (by omega) (Nat.le_of_dvd (by omega) (v2_pow_dvd n))
+
+private lemma v2_two_mul {n : ℕ} (hn : 0 < n) : v2 (2 * n) = v2 n + 1 := by
+  have h1 : 2 * n ≠ 0 := by omega
+  have h2 : (2 * n) % 2 = 0 := by omega
+  rw [v2, dite_eq_right h1, ite_eq_left h2, Nat.mul_div_right n (by omega)]
+
+private lemma v2_mul_odd {m : ℕ} (hodd : m % 2 = 1) (g : ℕ) : v2 (m * g) = v2 g := by
+  induction g using Nat.strong_induction_on with
+  | h g ih =>
+    by_cases hg0 : g = 0
+    · subst hg0; simp [v2]
+    · have hmg0 : m * g ≠ 0 := Nat.mul_ne_zero (by omega) hg0
+      by_cases hg2 : g % 2 = 0
+      · have hmg2 : (m * g) % 2 = 0 := by
+          rw [Nat.mul_mod, hg2]; simp
+        have hdiv : (m * g) / 2 = m * (g / 2) := by
+          have hge : g = 2 * (g / 2) := by omega
+          conv_lhs => rw [hge, ← Nat.mul_assoc, Nat.mul_comm m 2, Nat.mul_assoc]
+          exact Nat.mul_div_right _ (by omega)
+        rw [v2, dite_eq_right hmg0, ite_eq_left hmg2, hdiv]
+        conv_rhs => rw [v2, dite_eq_right hg0, ite_eq_left hg2]
+        rw [ih (g / 2) (by omega)]
+      · have hmg2 : ¬ (m * g) % 2 = 0 := by
+          rw [Nat.mul_mod, hodd]; omega
+        rw [v2, dite_eq_right hmg0, ite_eq_right hmg2]
+        conv_rhs => rw [v2, dite_eq_right hg0, ite_eq_right hg2]
+
+private lemma v2_le_v2_mul {k : ℕ} (hk : 0 < k) (g : ℕ) : v2 g ≤ v2 (k * g) := by
+  induction g using Nat.strong_induction_on with
+  | h g ih =>
+    by_cases hg0 : g = 0
+    · subst hg0; simp [v2]
+    · by_cases hg2 : g % 2 = 0
+      · have hkg0 : k * g ≠ 0 := Nat.mul_ne_zero (by omega) hg0
+        have hkg2 : (k * g) % 2 = 0 := by
+          rw [Nat.mul_mod, hg2]; simp
+        have hdiv : (k * g) / 2 = k * (g / 2) := by
+          have hge : g = 2 * (g / 2) := by omega
+          conv_lhs => rw [hge, ← Nat.mul_assoc, Nat.mul_comm k 2, Nat.mul_assoc]
+          exact Nat.mul_div_right _ (by omega)
+        rw [v2, dite_eq_right hg0, ite_eq_left hg2]
+        conv_rhs => rw [v2, dite_eq_right hkg0, ite_eq_left hkg2, hdiv]
+        have := ih (g / 2) (by omega)
+        omega
+      · rw [v2, dite_eq_right hg0, ite_eq_right hg2]
+        exact Nat.zero_le _
+
+private lemma v2_lt_v2_mul_even {m g : ℕ} (hm : 0 < m) (hg : 0 < g) (heven : m % 2 = 0) :
+    v2 g < v2 (m * g) := by
+  have hm_eq : m = 2 * (m / 2) := by omega
+  have hk : 0 < m / 2 := by omega
+  have hkg : 0 < (m / 2) * g := Nat.mul_pos hk hg
+  rw [hm_eq, Nat.mul_assoc, v2_two_mul hkg]
+  have := v2_le_v2_mul hk g
+  omega
+
+/-- Two-adic valuation coloring upper bound: for every `n ≥ 1`, `D_n` admits a proper
+`(Nat.log 2 n + 1)`-coloring. -/
+theorem gapGcdGraph_colorable_log_add_one (n : ℕ) (hn : 1 ≤ n) :
+    Nonempty ((gapGcdGraph n).Coloring (Fin (Nat.log 2 n + 1))) := by
+  have _ := hn
+  have hbound : ∀ u : PosVert n, v2 u.1 < Nat.log 2 n + 1 := by
+    intro u
+    have h1 : v2 u.1 ≤ Nat.log 2 u.1 := v2_le_log u.2.1
+    have h2 : Nat.log 2 u.1 ≤ Nat.log 2 n := Nat.log_mono_right u.2.2
+    omega
+  refine ⟨SimpleGraph.Coloring.mk (fun u => ⟨v2 u.1, hbound u⟩) ?_⟩
+  intro u v huv heq
+  have hval : v2 u.1 = v2 v.1 := congrArg Fin.val heq
+  have hne_val : u.1 ≠ v.1 := fun h => huv.1 (Subtype.ext h)
+  have hpair : ∀ x y : PosVert n, x.1 < y.1 →
+      Nat.gcd x.1 y.1 = Int.natAbs ((x.1 : ℤ) - (y.1 : ℤ)) →
+      v2 x.1 ≠ v2 y.1 := by
+    intro x y hxy hgcd
+    have habs : Int.natAbs ((x.1 : ℤ) - (y.1 : ℤ)) = y.1 - x.1 := by omega
+    have hg_eq : Nat.gcd x.1 y.1 = y.1 - x.1 := hgcd.trans habs
+    set g := y.1 - x.1 with hg_def
+    have hgpos : 0 < g := by omega
+    have hgdvd : g ∣ x.1 := by
+      rw [← hg_eq]
+      exact Nat.gcd_dvd_left x.1 y.1
+    rcases hgdvd with ⟨m, hm⟩
+    have hx_eq : x.1 = m * g := by rw [hm, Nat.mul_comm]
+    have hy_eq : y.1 = (m + 1) * g := by
+      have : y.1 = x.1 + g := by omega
+      rw [this, hx_eq, Nat.add_mul, Nat.one_mul]
+    have hmpos : 0 < m := by
+      have hxpos : 1 ≤ x.1 := x.2.1
+      by_contra h0
+      have hm0 : m = 0 := by omega
+      rw [hm0, Nat.zero_mul] at hx_eq
+      omega
+    by_cases hpar : m % 2 = 0
+    · have hodd : (m + 1) % 2 = 1 := by omega
+      have h1 : v2 g < v2 (m * g) := v2_lt_v2_mul_even hmpos hgpos hpar
+      have h2 : v2 ((m + 1) * g) = v2 g := v2_mul_odd hodd g
+      rw [hx_eq, hy_eq]
+      omega
+    · have hodd : m % 2 = 1 := by omega
+      have heven : (m + 1) % 2 = 0 := by omega
+      have h1 : v2 (m * g) = v2 g := v2_mul_odd hodd g
+      have h2 : v2 g < v2 ((m + 1) * g) := v2_lt_v2_mul_even (by omega) hgpos heven
+      rw [hx_eq, hy_eq]
+      omega
+  rcases lt_or_gt_of_ne hne_val with hlt | hgt
+  · exact hpair u v hlt huv.2 hval
+  · exact hpair v u hgt huv.symm.2 hval.symm
+
+/-- Particular case at `n = 14850`: `D_14850` admits a proper `14`-coloring (`χ(D_14850) ≤ 14`). -/
+theorem gapGcdGraph_colorable_14_14850 :
+    Nonempty ((gapGcdGraph 14850).Coloring (Fin 14)) := by
+  have hlog : Nat.log 2 14850 = 13 :=
+    Nat.log_eq_of_pow_le_of_lt_pow (by decide : 2 ^ 13 ≤ 14850) (by decide : 14850 < 2 ^ 14)
+  simpa [hlog] using gapGcdGraph_colorable_log_add_one 14850 (by omega)
 
 end GapGcdGraph

@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Disproof of the Chromatic-Clique Bound chi(D_n) <= omega(D_n) + 1 for Gap-GCD Graphs"
-  description: "For every integer n >= 1, let D_n be the simple graph on {1, 2, ..., n} where distinct vertices u and v are adjacent if and only if gcd(u, v) = |u - v|. Cliques of D_n are Heath-Brown's special sets (stated in Hildebrand 1987, Section 2, Lemma 1; OEIS A221279), whose OEIS A213918 (2013) example sets for sizes 1 through 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120. This pure-kernel Lean 4 package disproves chi(D_n) <= omega(D_n) + 1 at n = 14850: D_14850 has a 6-clique (clique6_14850), is 7-clique-free (cliqueFree7_14850; omega = 6), and has no proper 7-coloring (not_colorable_14850; chi(D_14850) in [8, 14], upper bound unformalized via 2-adic valuation), proving not_gapGcdGraph_chromatic_le_clique_succ. The witness n = 14850 is certified in Lean 4 and is not claimed to be minimal; the least counterexample is unknown. All 4 compared theorems are proved with standard axioms only, zero sorry in the proofs, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
+  description: "For every integer n >= 1, let D_n be the simple graph on {1, 2, ..., n} where distinct vertices u and v are adjacent if and only if gcd(u, v) = |u - v|. Cliques of D_n are Heath-Brown's special sets (Heath-Brown 1984; Hildebrand 1987, Section 2, Lemma 1; OEIS A221279), whose OEIS A213918 (2013) example sets for sizes 1 through 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120. This pure-kernel Lean 4 package disproves chi(D_n) <= omega(D_n) + 1 at n = 14850 (clique6_14850 witness lemma, cliqueFree7_14850, not_colorable_14850, not_gapGcdGraph_chromatic_le_clique_succ) and proves the two-adic valuation coloring bound chi(D_n) <= floor(log_2 n) + 1 (gapGcdGraph_colorable_log_add_one), placing chi(D_14850) in [8, 14] in Lean. The witness n = 14850 is not claimed to be minimal; the least counterexample is unknown. All 5 compared declarations use standard axioms only, zero sorry in proofs, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,16 @@ sources:
     location: "https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint and archive page (formalizes all 4 primary D_n theorems, Theorems 1-4). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint and archive page (formalizes the 3 main D_n refutation theorems, the 6-clique witness lemma, and Proposition 5). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "The divisor function at consecutive integers"
+    authors:
+      - "D. R. Heath-Brown"
+    id: "https://doi.org/10.1112/S0025579300010743"
+    type: paper
+    location: "https://doi.org/10.1112/S0025579300010743"
+    relationship: background
+    author_endorsement: n/a
+    note: "Mathematika 31 (1984), 141-149 (original unread, statement via Hildebrand Section 2, Lemma 1). Primary source for the special-set lemma establishing arbitrarily large cliques in D_n."
   - title: "OEIS A213918: Smallest possible element of a set of n positive integers with |s_i - s_j| = gcd(s_i, s_j)"
     authors:
       - "OEIS Foundation Inc."
@@ -125,7 +134,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "Disproves the Vizing-type chromatic-clique bound chi(D_n) <= omega(D_n) + 1 for the Gap-GCD graph D_n at n = 14850, k = 6 in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0). All 4 compared declarations in Challenge.lean / Solution.lean / comparator.json (clique6_14850, cliqueFree7_14850, not_colorable_14850, not_gapGcdGraph_chromatic_le_clique_succ) are proved unconditionally across 4 audited public theorems in GapGcdGraph/Verify.lean using decide +kernel, zero sorry outside Challenge.lean's 4 intentional specification placeholders, zero native_decide, and standard axioms only."
+  scope: "Disproves the Vizing-type chromatic-clique bound chi(D_n) <= omega(D_n) + 1 for the Gap-GCD graph D_n at n = 14850, k = 6 and proves the elementary two-adic valuation coloring bound chi(D_n) <= floor(log_2 n) + 1 in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0). All 5 compared declarations in Challenge.lean / Solution.lean / comparator.json (clique6_14850 supporting witness lemma, cliqueFree7_14850, not_colorable_14850, not_gapGcdGraph_chromatic_le_clique_succ, and gapGcdGraph_colorable_log_add_one) are proved unconditionally across 6 explicitly listed public theorems in GapGcdGraph/Verify.lean with zero sorry outside Challenge.lean's 5 intentional specification placeholders, zero native_decide, and standard axioms only."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -135,14 +144,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems posed the bound on D_n, constructed the n = 14850 witness and DSATUR refutation tape, wrote the Lean 4 formalization, and performed automated statement-fidelity checks (specific AI model identities/versions for original discovery and raw prompt transcripts are unrecorded in the standalone public release); completed local mechanical checking was performed by the Lean 4 kernel (lake build on Solution.lean and the GapGcdGraph library, decide +kernel certificate replay, GapGcdGraph/Verify.lean axiom checks, GapGcdGraph/Sanity.lean checks, and local Challenge/Solution specification comparison recorded in GapGcdGraph/receipt.json), while Challenge.lean holds 4 intentional Palomar Comparator sorry placeholders and independent Palomar Comparator verification is configured via comparator.json and .github/workflows/palomar-preflight.yml (not yet run by Palomar on this commit)."
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems posed the bound on D_n, constructed the n = 14850 witness and DSATUR refutation tape, wrote the Lean 4 formalization, and performed automated statement-fidelity checks (specific AI model identities/versions for original discovery and raw prompt transcripts are unrecorded in the standalone public release); mechanical checking was performed by the Lean 4 kernel (lake build on Solution.lean and the GapGcdGraph library, decide +kernel certificate replay, GapGcdGraph/Verify.lean axiom checks, GapGcdGraph/Sanity.lean checks, and Challenge/Solution specification comparison recorded in GapGcdGraph/receipt.json), while Challenge.lean holds 5 intentional Palomar Comparator sorry placeholders and independent Palomar Comparator verification is configured via comparator.json and .github/workflows/palomar-preflight.yml."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "ephemeral cloud build"
-      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems posed the bound on D_n, constructed the n = 14850 witness and DSATUR refutation tape, packaged the standalone Lean 4 library, and ran automated statement-fidelity checks."
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems posed the bound on D_n, constructed the n = 14850 witness and DSATUR refutation tape, proved the two-adic valuation upper bound, packaged the standalone Lean 4 library, and ran automated statement-fidelity checks."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery, certificate generation, Lean 4 formalization, and automated statement-fidelity checks (specific AI model identities/versions and raw prompt transcripts are unrecorded in the standalone public release); the Lean 4 kernel (lake build on Solution.lean and the GapGcdGraph library, decide +kernel replay, GapGcdGraph/Verify.lean, GapGcdGraph/Sanity.lean, and local specification comparison recorded in GapGcdGraph/receipt.json) performed the completed local mechanical audit, while Challenge.lean holds 4 intentional Palomar Comparator sorry placeholders and independent Palomar Comparator verification is configured via comparator.json and .github/workflows/palomar-preflight.yml (not yet run by Palomar on this commit). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled mathematical discovery, certificate generation, Lean 4 formalization, and automated statement-fidelity checks (specific AI model identities/versions and raw prompt transcripts are unrecorded in the standalone public release); the Lean 4 kernel (lake build on Solution.lean and the GapGcdGraph library, decide +kernel replay, GapGcdGraph/Verify.lean, GapGcdGraph/Sanity.lean, and specification comparison recorded in GapGcdGraph/receipt.json) performed the mechanical audit, while Challenge.lean holds 5 intentional Palomar Comparator sorry placeholders and independent Palomar Comparator verification is configured via comparator.json and .github/workflows/palomar-preflight.yml. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "PosVert n is the subtype {u : Nat // 1 <= u ∧ u <= n}. Adjacency casts both u.1 and v.1 explicitly to Int before subtracting and taking Int.natAbs ((u.1 : Int) - (v.1 : Int)), avoiding truncating natural subtraction. The explicit 6-clique {10080, 10368, 10560, 10584, 10752, 10800} and n = 14850, k = 6 instantiation witness the existential and negated-universal signatures inside GapGcdGraph/Basic.lean."
@@ -151,7 +160,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Mechanically checked by a completed local full-kernel Lean 4.35.0 build and specification audit recorded in GapGcdGraph/receipt.json (4 of 4 compared theorems in Solution.lean / comparator.json, 4 explicitly listed public theorems in GapGcdGraph/Verify.lean, zero sorry outside Challenge.lean's 4 specification stubs, zero native_decide, standard axioms only); independent Palomar Comparator verification is configured via comparator.json and .github/workflows/palomar-preflight.yml and has not yet been run by Palomar on this commit. An automated statement-fidelity assessment recorded in GapGcdGraph/fidelity.json examined all 4 formal theorem statements, the Trusted Definition Surface definitions (PosVert, gapGcdGraph), the 4 affirmative and negative calibration checks in GapGcdGraph/Sanity.lean, and the signed-off operator/footgun check on gapGcdGraph (signed integer subtraction inside Int.natAbs), mapping each formal Lean statement against its informal mathematical statement and confirming 4 of 4 exact alignment with 0 blocking defects. No human mathematician has yet refereed the proof."
+  notes: "Mechanically checked by a full-kernel Lean 4.35.0 build and specification audit recorded in GapGcdGraph/receipt.json (5 of 5 compared declarations in Solution.lean / comparator.json, 6 explicitly listed public theorems in GapGcdGraph/Verify.lean, zero sorry outside Challenge.lean's 5 specification stubs, zero native_decide, standard axioms only). An automated statement-fidelity assessment recorded in GapGcdGraph/fidelity.json examined all 5 formal theorem statements, the Trusted Definition Surface definitions (PosVert, gapGcdGraph), the 5 calibration and hypothesis-satisfiability witness checks in GapGcdGraph/Sanity.lean, and operator/footgun scans, mapping each formal Lean statement against its informal mathematical statement. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "GapGcdGraph"
@@ -164,3 +173,5 @@ alignment:
       informal: "The Gap-GCD graph D_14850 on {1, ..., 14850} admits no proper 7-coloring, so chi(D_14850) >= 8."
     - name: "not_gapGcdGraph_chromatic_le_clique_succ"
       informal: "It is false that for every natural number n >= 1 and natural number k, D_n being (k + 1)-clique-free implies D_n admits a proper (k + 1)-coloring."
+    - name: "gapGcdGraph_colorable_log_add_one"
+      informal: "For every natural number n >= 1, the Gap-GCD graph D_n admits a proper (floor(log_2 n) + 1)-coloring, so chi(D_n) <= floor(log_2 n) + 1."

@@ -11,14 +11,21 @@ public import GapGcdGraph
 /-!
 # Sanity Tests for `GapGcdGraph`
 
-All four headline theorems in `Challenge.lean` are closed (zero outer binders).
-This module provides affirmative and negative tests of `PosVert` and `gapGcdGraph`,
-including the upstream `K_3` witness `{2, 3, 4}` in `D_4`.
+The first four compared theorems in `Challenge.lean` are closed (zero outer binders), while
+`gapGcdGraph_colorable_log_add_one` quantifies over `n ≥ 1`. This module provides a
+hypothesis-satisfiability witness for `gapGcdGraph_colorable_log_add_one` together with
+affirmative and negative tests of `PosVert` and `gapGcdGraph`, including the upstream `K_3`
+witness `{2, 3, 4}` in `D_4`.
 -/
 
 @[expose] public section
 
 namespace GapGcdGraph.Sanity
+
+/-- Hypothesis-satisfiability witness for `gapGcdGraph_colorable_log_add_one`. -/
+theorem gapGcdGraph_colorable_log_add_one_nonvacuous :
+    ∃ (n : ℕ) (_ : 1 ≤ n), True :=
+  ⟨1, le_refl 1, trivial⟩
 
 /-- Affirmative clique test: `{2, 3, 4}` forms a triangle (`K_3`) in `D_4`. -/
 theorem sanity_pos_triangle_D4 :

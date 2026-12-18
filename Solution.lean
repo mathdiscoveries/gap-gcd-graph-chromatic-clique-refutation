@@ -8,12 +8,13 @@ module
 public import GapGcdGraph
 
 /-!
-# Palomar Solution: Disproof of the Gap-GCD Chromatic-Clique Bound `χ(D_n) ≤ ω(D_n) + 1`
+# Palomar Solution: Chromatic-Clique Separation and Two-Adic Upper Bound for Gap-GCD Graphs `D_n`
 
-Re-exports `PosVert`, `gapGcdGraph`, and the four proved theorems matching `Challenge.lean`
+Re-exports `PosVert`, `gapGcdGraph`, and all five proved theorems matching `Challenge.lean`
 and `comparator.json`:
 1. `GapGcdGraph.clique6_14850`
 2. `GapGcdGraph.cliqueFree7_14850`
 3. `GapGcdGraph.not_colorable_14850`
 4. `GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ`
+5. `GapGcdGraph.gapGcdGraph_colorable_log_add_one`
 -/

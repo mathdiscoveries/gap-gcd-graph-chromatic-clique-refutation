@@ -26,7 +26,15 @@
       "value_typed": "fun (n : ℕ) =>\n  {\n    Adj := fun (u v : GapGcdGraph.PosVert n) =>\n      u ≠ v ∧ (↑u : ℕ).gcd (↑v : ℕ) = ((↑(↑u : ℕ) : ℤ) - (↑(↑v : ℕ) : ℤ)).natAbs,\n    symm := ⋯, loopless := ⋯ }"
     }
   ],
-  "footguns": [],
+  "footguns": [
+    {
+      "declaration": "GapGcdGraph.gapGcdGraph_colorable_log_add_one",
+      "details": [
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
   "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
@@ -40,6 +48,11 @@
       "name": "GapGcdGraph.cliqueFree7_14850",
       "statement": "(GapGcdGraph.gapGcdGraph 14850).CliqueFree 7",
       "statement_sha256": "327482f3c9a60fbe60ca3ee56fe03d90a04d754dc7a5edbdee71b7cc68d7f440"
+    },
+    {
+      "name": "GapGcdGraph.gapGcdGraph_colorable_log_add_one",
+      "statement": "∀ (n : ℕ), 1 ≤ n → Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (Nat.log 2 n + 1)))",
+      "statement_sha256": "b0d9b3c61bfe5c7f6548b8c2729fad532b859ba2fab449870732c729cf84b0d7"
     },
     {
       "name": "GapGcdGraph.not_colorable_14850",

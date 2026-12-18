@@ -9,16 +9,18 @@ public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.Data.Nat.GCD.Basic
+public import Mathlib.Data.Nat.Log
 
 /-!
-# Palomar Challenge: Disproof of the Gap-GCD Chromatic-Clique Bound `χ(D_n) ≤ ω(D_n) + 1`
+# Palomar Challenge: Chromatic-Clique Separation and Two-Adic Upper Bound for Gap-GCD Graphs `D_n`
 
-Standalone statement-first specification declaring `PosVert`, `gapGcdGraph`, and the four
+Standalone statement-first specification declaring `PosVert`, `gapGcdGraph`, and all five
 compared theorems refuting `χ(D_n) ≤ ω(D_n) + 1` at `n = 14850` (`ω(D_14850) = 6`,
-`χ(D_14850) ≥ 8`), matched by `Solution.lean` and `comparator.json`.
+`χ(D_14850) ≥ 8`) together with the two-adic valuation coloring bound
+`χ(D_n) ≤ ⌊log_2 n⌋ + 1`, matched by `Solution.lean` and `comparator.json`.
 
-Cliques of `D_n` correspond to Heath-Brown's "special sets" (Heath-Brown 1984, 1987; see
-OEIS A213918 and A221279).
+Cliques of `D_n` correspond to Heath-Brown's "special sets" (Heath-Brown 1984; Hildebrand 1987;
+see OEIS A213918 and A221279).
 -/
 
 @[expose] public section
@@ -38,7 +40,7 @@ def gapGcdGraph (n : ℕ) : SimpleGraph (PosVert n) where
         (congrArg Int.natAbs (neg_sub (u.1 : ℤ) (v.1 : ℤ)))))⟩⟩
   loopless := ⟨fun _ ⟨hne, _⟩ => hne rfl⟩
 
-/-- `D_14850` contains a `6`-clique (`ω(D_14850) ≥ 6`). -/
+/-- Supporting witness lemma: `D_14850` contains a `6`-clique (`ω(D_14850) ≥ 6`). -/
 theorem clique6_14850 :
     ∃ s : Finset (PosVert 14850), (gapGcdGraph 14850).IsNClique 6 s := by
   sorry
@@ -57,6 +59,12 @@ theorem not_colorable_14850 : ¬ Nonempty ((gapGcdGraph 14850).Coloring (Fin 7))
 theorem not_gapGcdGraph_chromatic_le_clique_succ :
     ¬ (∀ (n k : ℕ), 1 ≤ n → (gapGcdGraph n).CliqueFree (k + 1) →
         Nonempty ((gapGcdGraph n).Coloring (Fin (k + 1)))) := by
+  sorry
+
+/-- Two-adic valuation coloring upper bound: for every `n ≥ 1`, `D_n` admits a proper
+`(Nat.log 2 n + 1)`-coloring. -/
+theorem gapGcdGraph_colorable_log_add_one (n : ℕ) (hn : 1 ≤ n) :
+    Nonempty ((gapGcdGraph n).Coloring (Fin (Nat.log 2 n + 1))) := by
   sorry
 
 end GapGcdGraph

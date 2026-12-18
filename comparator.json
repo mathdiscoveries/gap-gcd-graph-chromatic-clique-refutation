@@ -5,7 +5,8 @@
     "GapGcdGraph.clique6_14850",
     "GapGcdGraph.cliqueFree7_14850",
     "GapGcdGraph.not_colorable_14850",
-    "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ"
+    "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ",
+    "GapGcdGraph.gapGcdGraph_colorable_log_add_one"
   ],
   "permitted_axioms": [
     "propext",

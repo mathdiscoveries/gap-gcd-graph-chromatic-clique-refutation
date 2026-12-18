@@ -10,10 +10,12 @@ public import GapGcdGraph
 /-!
 # Axiom Verification (`GapGcdGraph.Verify`)
 
-Audits every public theorem in `GapGcdGraph` via `#print axioms`.
+Audits the 6 explicitly listed public theorems in `GapGcdGraph` via `#print axioms`.
 -/
 
 #print axioms GapGcdGraph.clique6_14850
 #print axioms GapGcdGraph.cliqueFree7_14850
 #print axioms GapGcdGraph.not_colorable_14850
 #print axioms GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ
+#print axioms GapGcdGraph.gapGcdGraph_colorable_log_add_one
+#print axioms GapGcdGraph.gapGcdGraph_colorable_14_14850

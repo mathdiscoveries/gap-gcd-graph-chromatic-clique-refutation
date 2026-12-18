@@ -1,18 +1,33 @@
 {
   "status": "PASS",
   "verify_file": "GapGcdGraph/Verify.lean",
-  "print_axioms_statements": 4,
+  "print_axioms_statements": 6,
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 34,
+      "line": 36,
       "kind": "nat_truncating_sub",
       "declaration": "GapGcdGraph.gapGcdGraph",
       "snippet": "Adj u v := u ≠ v ∧ Nat.gcd u.1 v.1 = Int.natAbs ((u.1 : ℤ) - (v.1 : ℤ))",
       "details": [],
       "sources": [
         "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 67,
+      "kind": "junk_value_api",
+      "declaration": "GapGcdGraph.gapGcdGraph_colorable_log_add_one",
+      "api": "Nat.log",
+      "snippet": "Nonempty ((gapGcdGraph n).Coloring (Fin (Nat.log 2 n + 1)))",
+      "details": [
+        "Nat.log"
+      ],
+      "sources": [
+        "static",
+        "kernel"
       ]
     }
   ],
@@ -22,11 +37,11 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 4,
-    "exact_lean_claims": 4,
+    "total_claims": 5,
+    "exact_lean_claims": 5,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 4,
+      "exact": 5,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
@@ -37,18 +52,18 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "GapGcdGraph/Sanity.lean",
   "source_files": 5,
-  "sources_sha256": "2f9eecfda1c661366fa997101a63141794ff9c6152f00f42ac555973829b1990",
+  "sources_sha256": "d00a02306490ef4814906a969449500f62b50179f849b7c433ae5abc2667ff55",
   "per_file_sha256": {
     "GapGcdGraph.lean": "c4b5fdd98cd4c39cd5e380bcdb156d94d200aaaefb7b4a477cbf39ab1ad953ea",
-    "GapGcdGraph/Basic.lean": "83e9d3293611fff356c0957f63b8772ce51ad85b0e8700a567c2f53305294822",
+    "GapGcdGraph/Basic.lean": "1c66e9c55a93a9fec5c646f70eed59787287d77dfdde4962e2fbfc72c1da560a",
     "GapGcdGraph/Defs.lean": "12a594ead1093f6c734e14f3d8043fe357bfecfdffae41bdf2efb2ba00fa543e",
-    "GapGcdGraph/Sanity.lean": "002123c8cabcc000505f21eca47e8de013f9ba0f3f4f40d481fff3d4f16177c8",
-    "GapGcdGraph/Verify.lean": "e94667d1ee53c7bd961f6ca5cf259bbf20dd61c76cdfe390684430953c55f59d"
+    "GapGcdGraph/Sanity.lean": "0a8df38bc03724d326285df49470089aacf3f58713b67476f1527682e7135104",
+    "GapGcdGraph/Verify.lean": "c4d1103eb1c89efa23ae52359a530a26b3e9228a04117347c101e55056032178"
   },
   "inputs_sha256": {
-    "GapGcdGraph/Verify.lean": "e94667d1ee53c7bd961f6ca5cf259bbf20dd61c76cdfe390684430953c55f59d",
+    "GapGcdGraph/Verify.lean": "c4d1103eb1c89efa23ae52359a530a26b3e9228a04117347c101e55056032178",
     "GapGcdGraph.lean": "c4b5fdd98cd4c39cd5e380bcdb156d94d200aaaefb7b4a477cbf39ab1ad953ea",
-    "GapGcdGraph/Basic.lean": "83e9d3293611fff356c0957f63b8772ce51ad85b0e8700a567c2f53305294822",
+    "GapGcdGraph/Basic.lean": "1c66e9c55a93a9fec5c646f70eed59787287d77dfdde4962e2fbfc72c1da560a",
     "GapGcdGraph/Defs.lean": "12a594ead1093f6c734e14f3d8043fe357bfecfdffae41bdf2efb2ba00fa543e",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "6ea12341b3f981b34f5a0133b45d6c38067d7374695877d863035d8579ded09d"
@@ -63,31 +78,51 @@
       "unclosed_string": false
     },
     "GapGcdGraph/Basic.lean": {
-      "code_sha256": "ad0ab23cc96a4054b522a21f03cb855a9dcdb108f1a03ae6eba124f5776382ce",
-      "code_lines": 1118,
+      "code_sha256": "a15eb0319ff4250e6b134261a0880cc18805a47c8f7a6369fd8aa517d3b146e9",
+      "code_lines": 1254,
       "doc_slots": [
         [
-          4,
+          13,
           false,
           "mod_doc"
         ],
         [
-          1105,
+          1114,
           false,
           "decl_doc"
         ],
         [
-          1108,
+          1117,
           false,
           "decl_doc"
         ],
         [
-          1110,
+          1119,
           false,
           "decl_doc"
         ],
         [
-          1112,
+          1121,
+          false,
+          "decl_doc"
+        ],
+        [
+          1126,
+          false,
+          "mod_doc"
+        ],
+        [
+          1126,
+          false,
+          "decl_doc"
+        ],
+        [
+          1199,
+          false,
+          "decl_doc"
+        ],
+        [
+          1248,
           false,
           "decl_doc"
         ]
@@ -121,8 +156,8 @@
       "unclosed_string": false
     },
     "GapGcdGraph/Sanity.lean": {
-      "code_sha256": "3e15d3d752e7aea967db62a4ef0a71b31702c2f815757f5133b03d48742e6d09",
-      "code_lines": 30,
+      "code_sha256": "6e8ddfb2890b7ab99494316e7460bc2546bd14c3642849405bd7cfa3e8f220fe",
+      "code_lines": 33,
       "doc_slots": [
         [
           2,
@@ -135,17 +170,22 @@
           "decl_doc"
         ],
         [
-          10,
+          7,
           false,
           "decl_doc"
         ],
         [
-          15,
+          13,
           false,
           "decl_doc"
         ],
         [
-          23,
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
           false,
           "decl_doc"
         ]
@@ -155,8 +195,8 @@
       "unclosed_string": false
     },
     "GapGcdGraph/Verify.lean": {
-      "code_sha256": "0979f1e706a8b7ef6151ea4dfce15406ed0ef6626e56d5c739077047ada3f9b8",
-      "code_lines": 6,
+      "code_sha256": "4e05af18cb2bd1de2a50b17d14e48384022c0bb832b175fae43b68bd4ad4bb87",
+      "code_lines": 8,
       "doc_slots": [
         [
           2,
@@ -183,26 +223,30 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "GapGcdGraph.Sanity.sanity_pos_triangle_D4",
-      "GapGcdGraph.Sanity.sanity_neg_nonedge_D4",
       "GapGcdGraph.Sanity.sanity_pos_coloring_D2",
-      "GapGcdGraph.Sanity.sanity_neg_no_1coloring_D2"
+      "GapGcdGraph.Sanity.sanity_neg_nonedge_D4",
+      "GapGcdGraph.Sanity.sanity_neg_no_1coloring_D2",
+      "GapGcdGraph.Sanity.gapGcdGraph_colorable_log_add_one_nonvacuous",
+      "GapGcdGraph.Sanity.sanity_pos_triangle_D4"
     ],
-    "nonvacuous_witnesses": 0,
+    "nonvacuous_witnesses": 1,
     "positive_tests": 3,
     "negative_tests": 1,
     "errors": []
   },
-  "declarations_verified": 4,
-  "axioms_stdout_sha256": "886ad8a73d9cb69ceafb95c0b1ba9c8c269ff0902fa3d0f7666aa4c6698f2124",
+  "declarations_verified": 6,
+  "axioms_stdout_sha256": "80a83df20a903b239d96f6c7cdba6be1b357bb4aecfb3ac8e32caa4c747db952",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
       "GapGcdGraph.clique6_14850": "Exists fun s => (GapGcdGraph.gapGcdGraph 14850).IsNClique 6 s",
       "GapGcdGraph.cliqueFree7_14850": "(GapGcdGraph.gapGcdGraph 14850).CliqueFree 7",
       "GapGcdGraph.not_colorable_14850": "Not (Nonempty ((GapGcdGraph.gapGcdGraph 14850).Coloring (Fin 7)))",
-      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "Not   (∀ (n k : Nat),     instLENat.le 1 n →       (GapGcdGraph.gapGcdGraph n).CliqueFree (instHAdd.hAdd k 1) →         Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (instHAdd.hAdd k 1))))"
+      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "Not   (∀ (n k : Nat),     instLENat.le 1 n →       (GapGcdGraph.gapGcdGraph n).CliqueFree (instHAdd.hAdd k 1) →         Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (instHAdd.hAdd k 1))))",
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": "∀ (n : Nat), instLENat.le 1 n → Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (instHAdd.hAdd (Nat.log 2 n) 1)))",
+      "GapGcdGraph.gapGcdGraph_colorable_14_14850": "Nonempty ((GapGcdGraph.gapGcdGraph 14850).Coloring (Fin 14))"
     },
+    "verify_axiom_queries_count": 6,
     "trusted_definition_surface": [
       "GapGcdGraph.PosVert (GapGcdGraph.Defs)",
       "GapGcdGraph.gapGcdGraph (GapGcdGraph.Defs)",
@@ -210,7 +254,9 @@
       "GapGcdGraph.gapGcdGraph._proof_2 (GapGcdGraph.Defs)"
     ],
     "custom_definition_count": 4,
-    "spec_comparator_checked": 6,
+    "spec_comparator_checked": 7,
+    "spec_comparator_theorems_checked": 5,
+    "spec_comparator_definitions_checked": 2,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -221,29 +267,43 @@
       "GapGcdGraph.clique6_14850": "∃ (s : Finset (GapGcdGraph.PosVert 14850)), (GapGcdGraph.gapGcdGraph 14850).IsNClique 6 s",
       "GapGcdGraph.cliqueFree7_14850": "(GapGcdGraph.gapGcdGraph 14850).CliqueFree 7",
       "GapGcdGraph.not_colorable_14850": "¬Nonempty ((GapGcdGraph.gapGcdGraph 14850).Coloring (Fin 7))",
-      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "¬∀ (n k : ℕ), 1 ≤ n → (GapGcdGraph.gapGcdGraph n).CliqueFree (k + 1) → Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (k + 1)))"
+      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "¬∀ (n k : ℕ), 1 ≤ n → (GapGcdGraph.gapGcdGraph n).CliqueFree (k + 1) → Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (k + 1)))",
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": "∀ (n : ℕ), 1 ≤ n → Nonempty ((GapGcdGraph.gapGcdGraph n).Coloring (Fin (Nat.log 2 n + 1)))"
     },
     "statement_sha256": {
       "GapGcdGraph.clique6_14850": "0cf3eead590674adb4e6acc04a11e65ee4d109a4cdeec6449d9a01626328f4cd",
       "GapGcdGraph.cliqueFree7_14850": "327482f3c9a60fbe60ca3ee56fe03d90a04d754dc7a5edbdee71b7cc68d7f440",
       "GapGcdGraph.not_colorable_14850": "0301b157c997e9b4fae0bebcdb22c8409e3f25aefe49f72683adf0e5261dea66",
-      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "61acdedb960ba9d46bf42b825576a96e1a269c41730166f207904f12cbbf6caf"
+      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "61acdedb960ba9d46bf42b825576a96e1a269c41730166f207904f12cbbf6caf",
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": "b0d9b3c61bfe5c7f6548b8c2729fad532b859ba2fab449870732c729cf84b0d7"
     },
     "binders": {
       "GapGcdGraph.clique6_14850": 0,
       "GapGcdGraph.cliqueFree7_14850": 0,
       "GapGcdGraph.not_colorable_14850": 0,
-      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": 0
+      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": 0,
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": 2
+    },
+    "witness_coverage": {
+      "GapGcdGraph.clique6_14850": "inapplicable",
+      "GapGcdGraph.cliqueFree7_14850": "inapplicable",
+      "GapGcdGraph.not_colorable_14850": "inapplicable",
+      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "inapplicable",
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": "required"
     },
     "nonvacuity": {
       "GapGcdGraph.clique6_14850": "True",
       "GapGcdGraph.cliqueFree7_14850": "True",
       "GapGcdGraph.not_colorable_14850": "True",
-      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "True"
+      "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": "True",
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": "∃ (n : ℕ) (_ : 1 ≤ n), True"
     },
     "witnesses": {
       "GapGcdGraph.clique6_14850": [],
       "GapGcdGraph.cliqueFree7_14850": [],
+      "GapGcdGraph.gapGcdGraph_colorable_log_add_one": [
+        "GapGcdGraph.Sanity.gapGcdGraph_colorable_log_add_one_nonvacuous"
+      ],
       "GapGcdGraph.not_colorable_14850": [],
       "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ": []
     },
@@ -255,7 +315,18 @@
       "GapGcdGraph.gapGcdGraph",
       "GapGcdGraph.PosVert"
     ],
-    "footguns": [],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "GapGcdGraph.gapGcdGraph_colorable_log_add_one",
+        "details": [
+          "Nat.log"
+        ],
+        "source": "kernel"
+      }
+    ],
     "orphan_instances": [],
     "sanity_theorems": [
       {
@@ -306,6 +377,14 @@
         "statement": "IsEmpty ((GapGcdGraph.gapGcdGraph 2).Coloring (Fin 1))"
       },
       {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "GapGcdGraph.Sanity.gapGcdGraph_colorable_log_add_one_nonvacuous",
+        "statement": "∃ (n : ℕ) (_ : 1 ≤ n), True"
+      },
+      {
         "axioms": [
           "propext",
           "Classical.choice",
@@ -323,7 +402,17 @@
         "name": "GapGcdGraph.Sanity.sanity_pos_triangle_D4",
         "statement": "have u := ⟨2, GapGcdGraph.Sanity.sanity_pos_triangle_D4._proof_2⟩;\nhave v := ⟨3, GapGcdGraph.Sanity.sanity_pos_triangle_D4._proof_4⟩;\nhave w := ⟨4, GapGcdGraph.Sanity.sanity_pos_triangle_D4._proof_6⟩;\n(GapGcdGraph.gapGcdGraph 4).Adj u v ∧ (GapGcdGraph.gapGcdGraph 4).Adj u w ∧ (GapGcdGraph.gapGcdGraph 4).Adj v w"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "GapGcdGraph.Sanity.sanity_neg_no_1coloring_D2",
+        "GapGcdGraph.Sanity.sanity_pos_coloring_D2",
+        "GapGcdGraph.Sanity.sanity_pos_triangle_D4"
+      ],
+      "negative": [
+        "GapGcdGraph.Sanity.sanity_neg_nonedge_D4"
+      ]
+    }
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {

@@ -2,71 +2,84 @@
   "schema_version": 2,
   "target": "GapGcdGraph",
   "spec_module": "Challenge",
-  "discipline": "pure-math",
-  "sources_sha256": "2f9eecfda1c661366fa997101a63141794ff9c6152f00f42ac555973829b1990",
-  "verdict": "PASS",
-  "blocking_reds": 0,
+  "sources_sha256": "d00a02306490ef4814906a969449500f62b50179f849b7c433ae5abc2667ff55",
+  "spec_sha256": "ef27d2beaf4027715faf54b3ab010539a0cf8879f0543260f060fc1053199951",
+  "scope": {
+    "axiom_reports": 6,
+    "specification_definitions": 2,
+    "compared_theorems": 5,
+    "supporting": 1,
+    "note": "axiom_reports counts the 6 explicitly listed standalone #print axioms queries in GapGcdGraph/Verify.lean: the 5 compared theorems plus 1 supporting theorem, gapGcdGraph_colorable_14_14850. It is not a count of all public library declarations; it excludes Sanity.lean, definitions, and compiler-generated auxiliaries such as *.eq_1."
+  },
   "external_hypotheses": [],
-  "footgun_signoffs": [
-    {
-      "kind": "nat_truncating_sub",
-      "file": "Challenge.lean",
-      "line": 34,
-      "declaration": "GapGcdGraph.gapGcdGraph",
-      "snippet": "Adj u v := u ≠ v ∧ Nat.gcd u.1 v.1 = Int.natAbs ((u.1 : ℤ) - (v.1 : ℤ))",
-      "signed_off": true,
-      "justification": "The packet value_typed and eq_1 put both projected naturals in ℤ before subtraction. Both cast_targets lists say Nat.cast : ℕ → ℤ. Int.natAbs then takes the magnitude of the signed difference. The adjacency clause is identical to upstream line 28. For u = 2 and v = 4 the difference is −2 and its magnitude is 2, giving the edge required by the D_4 triangle."
-    }
-  ],
+  "discipline": "pure-math",
   "claims": [
     {
-      "claim_id": "clique6_14850",
-      "id": "clique6_14850",
-      "is_main": true,
+      "claim_id": "claim-1",
       "informal_statement": "The Gap-GCD graph `D_14850` on `{1, ..., 14850}` contains a `6`-clique (`∃ s : Finset (PosVert 14850), (gapGcdGraph 14850).IsNClique 6 s`), so its clique number satisfies `omega(D_14850) >= 6`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
       "lean_theorem": "GapGcdGraph.clique6_14850",
       "lean_statement_sha256": "0cf3eead590674adb4e6acc04a11e65ee4d109a4cdeec6449d9a01626328f4cd",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "IsNClique 6 s asserts pairwise adjacency and cardinality exactly six. Finset elements are distinct vertices in the inclusive interval. This gives the claimed lower bound, and the rendering expands adjacency correctly."
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
-      "claim_id": "cliqueFree7_14850",
-      "id": "cliqueFree7_14850",
-      "is_main": true,
+      "claim_id": "claim-2",
       "informal_statement": "The Gap-GCD graph `D_14850` on `{1, ..., 14850}` is `7`-clique-free (`CliqueFree 7`), so its clique number satisfies `omega(D_14850) <= 6`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "GapGcdGraph.cliqueFree7_14850",
       "lean_statement_sha256": "327482f3c9a60fbe60ca3ee56fe03d90a04d754dc7a5edbdee71b7cc68d7f440",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "CliqueFree 7 excludes every seven-element clique. On this finite graph that is equivalent to every seven-element set having a nonedge, and to clique number at most six, since every larger clique contains seven vertices."
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
-      "claim_id": "not_colorable_14850",
-      "id": "not_colorable_14850",
-      "is_main": true,
+      "claim_id": "claim-3",
       "informal_statement": "The Gap-GCD graph `D_14850` on `{1, ..., 14850}` admits no proper `7`-coloring (`¬ Nonempty ((gapGcdGraph 14850).Coloring (Fin 7))`), so its chromatic number satisfies `chi(D_14850) >= 8`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
       "lean_theorem": "GapGcdGraph.not_colorable_14850",
       "lean_statement_sha256": "0301b157c997e9b4fae0bebcdb22c8409e3f25aefe49f72683adf0e5261dea66",
-      "fidelity": "exact",
-      "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "A coloring with Fin 7 labels is a proper assignment with seven available labels, with no surjectivity requirement. Its nonexistence means every assignment has a monochromatic edge. Any coloring using fewer labels embeds into Fin 7, giving the stated lower bound of eight."
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
     },
     {
-      "claim_id": "not_gapGcdGraph_chromatic_le_clique_succ",
-      "id": "not_gapGcdGraph_chromatic_le_clique_succ",
-      "is_main": true,
-      "informal_statement": "The Vizing-type chromatic-clique bound conjecture `ZT02` is false: it is not true that for every natural number `n >= 1` and natural number `k`, `D_n` being `(k + 1)`-clique-free implies `D_n` admits a proper `(k + 1)`-coloring.",
-      "lean_theorem": "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ",
-      "lean_statement_sha256": "61acdedb960ba9d46bf42b825576a96e1a269c41730166f207904f12cbbf6caf",
+      "claim_id": "claim-4",
+      "informal_statement": "The Vizing-type chromatic-clique bound is false: it is not true that for every natural number `n >= 1` and natural number `k`, `D_n` being `(k + 1)`-clique-free implies `D_n` admits a proper `(k + 1)`-coloring.",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "Negation scopes over both natural-number quantifiers and the implications from positivity and clique-freeness to colorability. The same k + 1 occurs in both places. The rendering preserves the full upstream proposition under that single negation."
+      "is_main": true,
+      "lean_theorem": "GapGcdGraph.not_gapGcdGraph_chromatic_le_clique_succ",
+      "lean_statement_sha256": "61acdedb960ba9d46bf42b825576a96e1a269c41730166f207904f12cbbf6caf",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "claim-5",
+      "informal_statement": "For every natural number `n >= 1`, the Gap-GCD graph `D_n` admits a proper `(floor(log_2 n) + 1)`-coloring (`Nonempty ((gapGcdGraph n).Coloring (Fin (Nat.log 2 n + 1)))`), so `chi(D_n) <= floor(log_2 n) + 1`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "GapGcdGraph.gapGcdGraph_colorable_log_add_one",
+      "lean_statement_sha256": "b0d9b3c61bfe5c7f6548b8c2729fad532b859ba2fab449870732c729cf84b0d7",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "GapGcdGraph.Sanity.gapGcdGraph_colorable_log_add_one_nonvacuous"
     }
   ],
-  "shipped_source_files": 5
+  "footgun_signoffs": [
+    {
+      "declaration": "GapGcdGraph.gapGcdGraph",
+      "kind": "nat_truncating_sub",
+      "justification": "The flagged minus sign is integer subtraction, not natural-number subtraction. In the elaborated value each vertex is coerced from PosVert n to Nat and then by Nat.cast to Int before subtracting: ((u.1 : Int) - (v.1 : Int)).natAbs. Int subtraction does not truncate, and Int.natAbs returns the absolute value as a Nat, so the right side is |u - v| for both orders of u and v. The symm field relies on this, using neg_sub and Int.natAbs_neg, which would not be available for truncated subtraction. The equality with Nat.gcd u.1 v.1 is then an equality in Nat with no lossy cast."
+    },
+    {
+      "declaration": "GapGcdGraph.gapGcdGraph_colorable_log_add_one",
+      "kind": "junk_value_api",
+      "justification": "Nat.log b n takes the totalized value 0 when b <= 1 or n = 0. Neither case is reachable here: the base is the literal 2, and the theorem has the explicit hypothesis 1 <= n. On this domain Nat.log 2 n is the greatest m with 2^m <= n (Mathlib lemmas Nat.pow_log_le_self and Nat.lt_pow_succ_log_self), which is floor(log_2 n). The value 0 at n = 1 is the true logarithm, since 2^0 = 1, and not a default value. The color type Fin (Nat.log 2 n + 1) therefore has exactly floor(log_2 n) + 1 elements, as the source states."
+    }
+  ]
 }

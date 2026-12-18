@@ -6,7 +6,7 @@
     }
   ],
   "title": "Disproof of the Chromatic-Clique Bound chi(D_n) <= omega(D_n) + 1 for Gap-GCD Graphs",
-  "description": "For every integer n >= 1, let D_n be the simple graph on {1, 2, ..., n} where distinct vertices u and v are adjacent if and only if gcd(u, v) = |u - v|. Cliques of D_n are Heath-Brown's special sets (stated in Hildebrand 1987, Section 2, Lemma 1; OEIS A221279), whose OEIS A213918 (2013) example sets for sizes 1 through 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120. This pure-kernel Lean 4 package disproves chi(D_n) <= omega(D_n) + 1 at n = 14850: D_14850 has a 6-clique (clique6_14850), is 7-clique-free (cliqueFree7_14850; omega = 6), and has no proper 7-coloring (not_colorable_14850; chi(D_14850) in [8, 14], upper bound unformalized via 2-adic valuation), proving not_gapGcdGraph_chromatic_le_clique_succ. The witness n = 14850 is certified in Lean 4 and is not claimed to be minimal; the least counterexample is unknown. All 4 compared theorems are proved with standard axioms only, zero sorry in the proofs, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation",
+  "description": "For every integer n >= 1, let D_n be the simple graph on {1, 2, ..., n} where distinct vertices u and v are adjacent if and only if gcd(u, v) = |u - v|. Cliques of D_n are Heath-Brown's special sets (Heath-Brown 1984; Hildebrand 1987, Section 2, Lemma 1; OEIS A221279), whose OEIS A213918 (2013) example sets for sizes 1 through 7 have largest elements 1, 2, 4, 12, 48, 240, and 15120. This pure-kernel Lean 4 package disproves chi(D_n) <= omega(D_n) + 1 at n = 14850 (clique6_14850 witness lemma, cliqueFree7_14850, not_colorable_14850, not_gapGcdGraph_chromatic_le_clique_succ) and proves the two-adic valuation coloring bound chi(D_n) <= floor(log_2 n) + 1 (gapGcdGraph_colorable_log_add_one), placing chi(D_14850) in [8, 14] in Lean. The witness n = 14850 is not claimed to be minimal; the least counterexample is unknown. All 5 compared declarations use standard axioms only, zero sorry in proofs, and zero native_decide. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -40,6 +40,11 @@
       "identifier": "https://oeis.org/A221279",
       "relation": "references",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1112/S0025579300010743",
+      "relation": "references",
+      "resource_type": "publication-article"
     },
     {
       "identifier": "https://doi.org/10.2140/pjm.1987.129.307",
