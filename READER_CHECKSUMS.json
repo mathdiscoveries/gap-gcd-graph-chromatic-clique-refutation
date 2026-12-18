@@ -47,7 +47,7 @@
       "path": "formalization.yaml",
       "source_sha256": "0883e8fef6fd2e64f8ad854c3acaa68a84cccae4fb50ee16196ae3f5df6ec5a2",
       "source_lines": 177,
-      "reader_sha256": "7a4f9db8fead9d47f19105776f77f81d03f32fb2fbf29a1856ebb17bebbad5a6",
+      "reader_sha256": "5e10e194909252a77bf86ee6db71661755ee6fe1ffd67daa2b5c6e25861adb20",
       "reader_lines": 177,
       "summary": "standalone reader metadata export"
     },

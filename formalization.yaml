@@ -18,12 +18,12 @@ sources:
   - title: "Chromatic-Clique Separation in Two Divisibility-Defined Integer Graph Families"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
+    id: "https://doi.org/10.5281/zenodo.25397944"
     type: paper
-    location: "https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation"
+    location: "https://doi.org/10.5281/zenodo.25397944"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint and archive page (formalizes the 3 main D_n refutation theorems, the 6-clique witness lemma, and Proposition 5). Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint and archive page (formalizes the 3 main D_n refutation theorems, the 6-clique witness lemma, and Proposition 5). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/gap-gcd-graph-chromatic-clique-refutation."
   - title: "The divisor function at consecutive integers"
     authors:
       - "D. R. Heath-Brown"
