@@ -1,0 +1,1039 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "h_distinct",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h_smooth",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h_no_7_clique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "clique_pairwise",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "clq_top_is_f",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "clq_gaps_divide",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "clq_quot_criterion",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h_not_7_colorable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h_8_colorable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h_v2_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "omega_star_six",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "dn_v2_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gap_edge_characterization",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chi_before_equals_omega",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "chi_small_le_omega_plus_one",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c5_induced",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c5_unique_top",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_edges_formula_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_triangle_free_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tm_proper_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t6_odd_cycle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t6_cycle_edges",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t6_three_coloring",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prop7_le_log_plus_two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prop7_proper_small",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "prop7_norm_proper_small",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shift_hom_k0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shift_hom_k1",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "prop7_max",
+      "note": "input_param: Proposition 8 range",
+      "raw": "1000"
+    },
+    {
+      "key": "small_n_max",
+      "note": "input_param: exact chi range",
+      "raw": "40"
+    },
+    {
+      "key": "t_table_max",
+      "note": "input_param: Table 2 range",
+      "raw": "12"
+    },
+    {
+      "key": "tsat_54_m",
+      "note": "input_param: reported SAT instance",
+      "raw": "54"
+    },
+    {
+      "key": "tsat_55_m",
+      "note": "input_param: reported SAT instance",
+      "raw": "55"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "thr_table": "$1$ & $1$ & $1$ & $1$ \\\\\n$2$ & $2$ & $3$ & $2$ \\\\\n$3$ & $4$ & $11$ & $2^{2}$ \\\\\n$4$ & $12$ & $47$ & $2^{2}\\cdot 3$ \\\\\n$5$ & $48$ & $239$ & $2^{4}\\cdot 3$ \\\\\n$6$ & $240$ & $15{,}119$ & $2^{4}\\cdot 3\\cdot 5$ \\\\\n$7$ & $15{,}120$ & -- & $2^{4}\\cdot 3^{3}\\cdot 5\\cdot 7$ \\\\",
+    "tm_table": "$2$ & $2$ & $1$ & $0$ & $2$ & $2$ & $2$ \\\\\n$3$ & $6$ & $3$ & $1$ & $3$ & $2$ & $2$ \\\\\n$4$ & $12$ & $8$ & $2$ & $7$ & $2$ & $3$ \\\\\n$5$ & $20$ & $15$ & $3$ & $14$ & $2$ & $3$ \\\\\n$6$ & $30$ & $27$ & $4$ & $19$ & $3$ & $4$ \\\\\n$7$ & $42$ & $40$ & $6$ & $36$ & $3$ & $4$ \\\\\n$8$ & $56$ & $59$ & $9$ & $47$ & $3$ & $4$ \\\\\n$9$ & $72$ & $82$ & $10$ & $62$ & $3$ & $4$ \\\\\n$10$ & $90$ & $110$ & $10$ & $80$ & $3$ & $4$ \\\\\n$11$ & $110$ & $142$ & $12$ & $98$ & $3$ & $4$ \\\\\n$12$ & $132$ & $180$ & $15$ & $117$ & $3$ & $5$ \\\\"
+  },
+  "values": {
+    "c5_cycle": {
+      "auxiliary": false,
+      "key": "c5_cycle",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "15, 10, 8, 7, 14",
+      "word": "five"
+    },
+    "c5_n": {
+      "auxiliary": false,
+      "key": "c5_n",
+      "note": "least n with an induced C5 in D_n",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "chi_at_gap": {
+      "auxiliary": false,
+      "key": "chi_at_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "chi_before_gap": {
+      "auxiliary": false,
+      "key": "chi_before_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "chi_gap_n": {
+      "auxiliary": false,
+      "key": "chi_gap_n",
+      "note": "least n with chi(D_n) > omega(D_n)",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "chi_gap_prev": {
+      "auxiliary": false,
+      "key": "chi_gap_prev",
+      "note": "",
+      "ratio": null,
+      "raw": "31",
+      "tex": "31",
+      "word": "thirty-one"
+    },
+    "claw_center": {
+      "auxiliary": false,
+      "key": "claw_center",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "claw_leaves": {
+      "auxiliary": false,
+      "key": "claw_leaves",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3, 5, 7",
+      "word": "three"
+    },
+    "claw_n": {
+      "auxiliary": false,
+      "key": "claw_n",
+      "note": "least n with an induced claw in D_n",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "clq_a": {
+      "auxiliary": false,
+      "key": "clq_a",
+      "note": "Lemma 1 clique vertex",
+      "ratio": null,
+      "raw": "10080",
+      "tex": "10{,}080",
+      "word": "ten thousand eighty"
+    },
+    "clq_b": {
+      "auxiliary": false,
+      "key": "clq_b",
+      "note": "Lemma 1 clique vertex",
+      "ratio": null,
+      "raw": "10368",
+      "tex": "10{,}368",
+      "word": "ten thousand three hundred sixty-eight"
+    },
+    "clq_c": {
+      "auxiliary": false,
+      "key": "clq_c",
+      "note": "Lemma 1 clique vertex",
+      "ratio": null,
+      "raw": "10560",
+      "tex": "10{,}560",
+      "word": "ten thousand five hundred sixty"
+    },
+    "clq_d": {
+      "auxiliary": false,
+      "key": "clq_d",
+      "note": "Lemma 1 clique vertex",
+      "ratio": null,
+      "raw": "10584",
+      "tex": "10{,}584",
+      "word": "ten thousand five hundred eighty-four"
+    },
+    "clq_e": {
+      "auxiliary": false,
+      "key": "clq_e",
+      "note": "Lemma 1 clique vertex",
+      "ratio": null,
+      "raw": "10752",
+      "tex": "10{,}752",
+      "word": "ten thousand seven hundred fifty-two"
+    },
+    "clq_f": {
+      "auxiliary": false,
+      "key": "clq_f",
+      "note": "Lemma 1 clique vertex",
+      "ratio": null,
+      "raw": "10800",
+      "tex": "10{,}800",
+      "word": "ten thousand eight hundred"
+    },
+    "clq_gaps": {
+      "auxiliary": false,
+      "key": "clq_gaps",
+      "note": "v - u_i for the clique",
+      "ratio": null,
+      "raw": "5",
+      "tex": "48, 216, 240, 432, 720",
+      "word": "five"
+    },
+    "clq_pair_quots_list": {
+      "auxiliary": false,
+      "key": "clq_pair_quots_list",
+      "note": "m(m - 1)/(m' - m) over the pairs m < m'",
+      "ratio": null,
+      "raw": "10",
+      "tex": "21, 7, 6, 1, 30, 24, 3, 396, 11, 14",
+      "word": "ten"
+    },
+    "clq_pairs": {
+      "auxiliary": false,
+      "key": "clq_pairs",
+      "note": "pairs of lower clique vertices",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "clq_quots": {
+      "auxiliary": false,
+      "key": "clq_quots",
+      "note": "m_i = v/(v - u_i) for the clique",
+      "ratio": null,
+      "raw": "5",
+      "tex": "15, 25, 45, 50, 225",
+      "word": "five"
+    },
+    "clq_top": {
+      "auxiliary": false,
+      "key": "clq_top",
+      "note": "",
+      "ratio": null,
+      "raw": "10800",
+      "tex": "10{,}800",
+      "word": "ten thousand eight hundred"
+    },
+    "dn_star_edges": {
+      "auxiliary": false,
+      "key": "dn_star_edges",
+      "note": "edges of D_{n_star}",
+      "ratio": null,
+      "raw": "130119",
+      "tex": "130{,}119",
+      "word": "one hundred thirty thousand one hundred nineteen"
+    },
+    "gs_three": {
+      "auxiliary": false,
+      "key": "gs_three",
+      "note": "",
+      "ratio": null,
+      "raw": "1446",
+      "tex": "1446",
+      "word": "one thousand four hundred forty-six"
+    },
+    "gs_two": {
+      "auxiliary": false,
+      "key": "gs_two",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "h_chi": {
+      "auxiliary": false,
+      "key": "h_chi",
+      "note": "chi(H)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "h_deg_max": {
+      "auxiliary": false,
+      "key": "h_deg_max",
+      "note": "",
+      "ratio": null,
+      "raw": "29",
+      "tex": "29",
+      "word": "twenty-nine"
+    },
+    "h_deg_mean": {
+      "auxiliary": false,
+      "key": "h_deg_mean",
+      "note": "mean degree of H",
+      "ratio": null,
+      "raw": "535/33",
+      "tex": "16.21",
+      "word": null
+    },
+    "h_deg_min": {
+      "auxiliary": false,
+      "key": "h_deg_min",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "h_dsatur_nodes": {
+      "auxiliary": false,
+      "key": "h_dsatur_nodes",
+      "note": "search nodes of the independent Python DSATUR refutation",
+      "ratio": null,
+      "raw": "5056",
+      "tex": "5056",
+      "word": "five thousand fifty-six"
+    },
+    "h_list_clique": {
+      "auxiliary": false,
+      "key": "h_list_clique",
+      "note": "clique part of H",
+      "ratio": null,
+      "raw": "6",
+      "tex": "10080, 10368, 10560, 10584, 10752, 10800",
+      "word": "six"
+    },
+    "h_list_rest": {
+      "auxiliary": false,
+      "key": "h_list_rest",
+      "note": "other vertices of H",
+      "ratio": null,
+      "raw": "60",
+      "tex": "9240, 9408, 9450, 9600, 9720, 9900, 10395, 10692, 10780, 10890, 10935, 10976, 11000, 11025, 11088, 11200, 11264, 11340, 11520, 11550, 11616, 11664, 11760, 11880, 11907, 12000, 12096, 12100, 12150, 12320, 12375, 12474, 12544, 12600, 12672, 12705, 12800, 12936, 12960, 13068, 13200, 13230, 13365, 13440, 13475, 13500, 13552, 13608, 13824, 13860, 14080, 14112, 14175, 14256, 14336, 14400, 14520, 14580, 14784, 14850",
+      "word": "sixty"
+    },
+    "h_min": {
+      "auxiliary": false,
+      "key": "h_min",
+      "note": "smallest vertex of H",
+      "ratio": null,
+      "raw": "9240",
+      "tex": "9240",
+      "word": "nine thousand two hundred forty"
+    },
+    "h_order": {
+      "auxiliary": false,
+      "key": "h_order",
+      "note": "vertices of H",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "h_rest_count": {
+      "auxiliary": false,
+      "key": "h_rest_count",
+      "note": "",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "h_six_cliques": {
+      "auxiliary": false,
+      "key": "h_six_cliques",
+      "note": "6-cliques inside H",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "h_size": {
+      "auxiliary": false,
+      "key": "h_size",
+      "note": "edges of H",
+      "ratio": null,
+      "raw": "535",
+      "tex": "535",
+      "word": "five hundred thirty-five"
+    },
+    "h_v2_colors": {
+      "auxiliary": false,
+      "key": "h_v2_colors",
+      "note": "distinct 2-adic valuations on H",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "h_v2_hi": {
+      "auxiliary": false,
+      "key": "h_v2_hi",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "h_v2_lo": {
+      "auxiliary": false,
+      "key": "h_v2_lo",
+      "note": "",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "m1_max": {
+      "auxiliary": false,
+      "key": "m1_max",
+      "note": "bound on m_1 in Theorem 2",
+      "ratio": null,
+      "raw": "2475",
+      "tex": "2475",
+      "word": "two thousand four hundred seventy-five"
+    },
+    "m_k0": {
+      "auxiliary": false,
+      "key": "m_k0",
+      "note": "M(0) = 2 (s_2)! + 1",
+      "ratio": null,
+      "raw": "1441",
+      "tex": "1441",
+      "word": "one thousand four hundred forty-one"
+    },
+    "m_k1_bits": {
+      "auxiliary": false,
+      "key": "m_k1_bits",
+      "note": "bits of M(1) = 2 (s_3)! + 1",
+      "ratio": null,
+      "raw": "13102",
+      "tex": "13{,}102",
+      "word": "thirteen thousand one hundred two"
+    },
+    "m_k1_digits": {
+      "auxiliary": false,
+      "key": "m_k1_digits",
+      "note": "decimal digits of M(1)",
+      "ratio": null,
+      "raw": "3944",
+      "tex": "3944",
+      "word": "three thousand nine hundred forty-four"
+    },
+    "n_star": {
+      "auxiliary": false,
+      "key": "n_star",
+      "note": "largest vertex of H = the n of Theorems 1-4",
+      "ratio": null,
+      "raw": "14850",
+      "tex": "14{,}850",
+      "word": "fourteen thousand eight hundred fifty"
+    },
+    "omega_at_gap": {
+      "auxiliary": false,
+      "key": "omega_at_gap",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "omega_plateau_hi": {
+      "auxiliary": false,
+      "key": "omega_plateau_hi",
+      "note": "largest n with omega(D_n) = 6",
+      "ratio": null,
+      "raw": "15119",
+      "tex": "15{,}119",
+      "word": "fifteen thousand one hundred nineteen"
+    },
+    "omega_star": {
+      "auxiliary": false,
+      "key": "omega_star",
+      "note": "omega(D_n) at n = n_star",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "prop7_excess_max": {
+      "auxiliary": false,
+      "key": "prop7_excess_max",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "prop7_first_plus2": {
+      "auxiliary": false,
+      "key": "prop7_first_plus2",
+      "note": "least M using floor(log2 M) + 2 colors",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "prop7_max": {
+      "auxiliary": false,
+      "key": "prop7_max",
+      "note": "input_param: Proposition 8 range",
+      "ratio": null,
+      "raw": "1000",
+      "tex": "1000",
+      "word": "one thousand"
+    },
+    "small_n_max": {
+      "auxiliary": false,
+      "key": "small_n_max",
+      "note": "input_param: exact chi range",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "smooth_prime": {
+      "auxiliary": false,
+      "key": "smooth_prime",
+      "note": "largest prime in H factorizations",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "t6_class_a": {
+      "auxiliary": false,
+      "key": "t6_class_a",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "6, 8, 9, 10, 12, 16, 18, 21, 32, 33",
+      "word": "ten"
+    },
+    "t6_class_b": {
+      "auxiliary": false,
+      "key": "t6_class_b",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "11, 17, 19, 23, 26, 29, 31, 35",
+      "word": "eight"
+    },
+    "t6_class_c": {
+      "auxiliary": false,
+      "key": "t6_class_c",
+      "note": "",
+      "ratio": null,
+      "raw": "1",
+      "tex": "15",
+      "word": "one"
+    },
+    "t6_comp": {
+      "auxiliary": false,
+      "key": "t6_comp",
+      "note": "largest component of T(6)",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "t6_cycle": {
+      "auxiliary": false,
+      "key": "t6_cycle",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "8, 23, 6, 29, 15",
+      "word": "five"
+    },
+    "t6_cycle_len": {
+      "auxiliary": false,
+      "key": "t6_cycle_len",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "t6_order": {
+      "auxiliary": false,
+      "key": "t6_order",
+      "note": "",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "t6_size": {
+      "auxiliary": false,
+      "key": "t6_size",
+      "note": "",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "t_table_max": {
+      "auxiliary": false,
+      "key": "t_table_max",
+      "note": "input_param: Table 2 range",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "thr_1": {
+      "auxiliary": false,
+      "key": "thr_1",
+      "note": "least n with omega(D_n) >= 1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "thr_2": {
+      "auxiliary": false,
+      "key": "thr_2",
+      "note": "least n with omega(D_n) >= 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "thr_3": {
+      "auxiliary": false,
+      "key": "thr_3",
+      "note": "least n with omega(D_n) >= 3",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "thr_4": {
+      "auxiliary": false,
+      "key": "thr_4",
+      "note": "least n with omega(D_n) >= 4",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "thr_5": {
+      "auxiliary": false,
+      "key": "thr_5",
+      "note": "least n with omega(D_n) >= 5",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "thr_6": {
+      "auxiliary": false,
+      "key": "thr_6",
+      "note": "least n with omega(D_n) >= 6",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    },
+    "thr_7": {
+      "auxiliary": false,
+      "key": "thr_7",
+      "note": "least n with omega(D_n) >= 7",
+      "ratio": null,
+      "raw": "15120",
+      "tex": "15{,}120",
+      "word": "fifteen thousand one hundred twenty"
+    },
+    "tm_bip_m": {
+      "auxiliary": false,
+      "key": "tm_bip_m",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "tm_chi_bip": {
+      "auxiliary": false,
+      "key": "tm_chi_bip",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "tm_chi_first3": {
+      "auxiliary": false,
+      "key": "tm_chi_first3",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "tm_first_chi3": {
+      "auxiliary": false,
+      "key": "tm_first_chi3",
+      "note": "least M with chi(T(M)) = 3",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "tm_max_chi_table": {
+      "auxiliary": false,
+      "key": "tm_max_chi_table",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "tsat_54_m": {
+      "auxiliary": false,
+      "key": "tsat_54_m",
+      "note": "input_param: reported SAT instance",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "tsat_54_order": {
+      "auxiliary": false,
+      "key": "tsat_54_order",
+      "note": "",
+      "ratio": null,
+      "raw": "2862",
+      "tex": "2862",
+      "word": "two thousand eight hundred sixty-two"
+    },
+    "tsat_54_size": {
+      "auxiliary": false,
+      "key": "tsat_54_size",
+      "note": "",
+      "ratio": null,
+      "raw": "7598",
+      "tex": "7598",
+      "word": "seven thousand five hundred ninety-eight"
+    },
+    "tsat_55_m": {
+      "auxiliary": false,
+      "key": "tsat_55_m",
+      "note": "input_param: reported SAT instance",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "tsat_55_order": {
+      "auxiliary": false,
+      "key": "tsat_55_order",
+      "note": "",
+      "ratio": null,
+      "raw": "2970",
+      "tex": "2970",
+      "word": "two thousand nine hundred seventy"
+    },
+    "tsat_55_size": {
+      "auxiliary": false,
+      "key": "tsat_55_size",
+      "note": "",
+      "ratio": null,
+      "raw": "7936",
+      "tex": "7936",
+      "word": "seven thousand nine hundred thirty-six"
+    },
+    "v2_bound_star": {
+      "auxiliary": false,
+      "key": "v2_bound_star",
+      "note": "floor(log2 n_star) + 1 colors",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    }
+  }
+}
