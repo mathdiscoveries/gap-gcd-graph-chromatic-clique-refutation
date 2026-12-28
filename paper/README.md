@@ -16,11 +16,11 @@ The paper's list of its claims ties no statement to a program.
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte.
 They need Python 3 and no other package.
 
-These files belong to the edition 2026-12-28-v4 of the paper.
+These files belong to the edition 2026-12-28-v5 of the paper.
 
 ## Checksums
 
 `SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
-- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `f253f84eecfb4decb9822e3eb57f2f20e5042560f0b076e3f18885e13e9b9639`; of this copy: `a1e6c21eb6a83cfa11f9a312b5022bcbcaeea8bf90f54ddfeecdb3f782f5568c`.
+- `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `83db6a3aa471fbfe885fd410088ee7fb1a365f9b54f5a0d326557c6990816e01`; of this copy: `130e22906261b21f9c140a4bcd50fcd017adfda7da09fa768b9ef201d1e2d7e1`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `f5a947a8a647e84e2a21dee47c8337de977d36fbbb3e87255c241f7c8753f99d`; of this copy: `941c61859267edf4387ad4a1dba83687dce4241a965b7f071ce4a191ed51f254`.

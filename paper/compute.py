@@ -7,10 +7,11 @@ small-window value emitted to `numbers.json` through `ouropen_emit.Emitter`
 with a fresh independent DSATUR non-7-colorability search of 5,056 nodes and
 explicit 8-coloring, the 2-adic coloring check on D_14850, exact T(M) tables
 for M = 2..12, and shift-graph homomorphism checks for k = 0, 1).  No
-manuscript or metadata file is read.  The 6,470-operation Lean proof tape in
-GapGcdGraph (verified by the Lean kernel, not re-emitted here) and separately
-reported external SAT observations (n = 4500 with its 116-vertex core, and
-M = 54, 55) are documented in Sections 2 and 4 rather than re-solved here.
+manuscript or metadata file is read.  Section 2 describes the 6,470-operation Lean
+proof tape in GapGcdGraph. The kernel verifies the tape, which this script
+does not emit. Section 2.1 reports the SAT result for the 116-vertex core
+at n = 4500. Section 3 reports the SAT results for M = 54 and 55. This
+script does not rerun the SAT solvers.
 
 Graph families:
   D_n : vertices 1..n, u ~ v iff gcd(u, v) = |u - v|.
@@ -463,7 +464,8 @@ def main() -> None:
     h = build_graph(h_verts, gap_gcd_adj)
     degs = [len(h[v]) for v in h_verts]
     e.emit('smooth_prime', primes[-1], note='largest prime in H factorizations')
-    e.emit('n_star', n_star, note='largest vertex of H = the n of Theorems 1-4')
+    e.emit('n_star', n_star,
+           note='largest vertex of H and witness n for Lemma 1 and Theorems 2–4')
     e.emit('h_min', min(h_verts), note='smallest vertex of H')
     e.emit('h_order', len(h_verts), note='vertices of H')
     e.emit('h_size', edge_count(h), note='edges of H')

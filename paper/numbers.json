@@ -705,7 +705,7 @@
     "n_star": {
       "auxiliary": false,
       "key": "n_star",
-      "note": "largest vertex of H = the n of Theorems 1-4",
+      "note": "largest vertex of H and witness n for Lemma 1 and Theorems 2\u20134",
       "ratio": null,
       "raw": "14850",
       "tex": "14{,}850",
