@@ -70,6 +70,20 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "arXiv:2609.15081 (2026; full text read). Refutes chi(B_n) = n on the sibling gcd-defined arithmetic graph B_n (a ~ b iff a != b and max(a, b)/gcd(a, b) <= n) via chi(B_205) = 206 (Theorems 1.1 and 4.1)."
+  - title: "Graph coloring and Graham's greatest common divisor problem"
+    authors:
+      - "Bartłomiej Bosek"
+      - "Michał Dębski"
+      - "Jarosław Grytczuk"
+      - "Joanna Sokół"
+      - "Małgorzata Śleszyńska-Nowak"
+      - "Wiktor Żelazny"
+    id: "https://doi.org/10.1016/j.disc.2017.11.006"
+    type: paper
+    location: "https://doi.org/10.1016/j.disc.2017.11.006"
+    relationship: background
+    author_endorsement: n/a
+    note: "Discrete Math. 341 (2018), 781-785 (original unread). Conjectures chi(B_n) = n for every n >= 1 on the sibling arithmetic graph B_n, as reported in the introduction of Wang and Wang, arXiv:2609.15081."
   - title: "From the 1-2-3 conjecture to the Riemann hypothesis"
     authors:
       - "Jaroslaw Grytczuk"

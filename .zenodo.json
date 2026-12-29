@@ -59,6 +59,11 @@
     {
       "identifier": "https://arxiv.org/abs/2609.15081",
       "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2017.11.006",
+      "relation": "references",
       "resource_type": "publication-article"
     },
     {
@@ -94,7 +99,7 @@
     {
       "identifier": "https://arxiv.org/abs/2001.09901",
       "relation": "references",
-      "resource_type": "publication-article"
+      "resource_type": "publication-preprint"
     },
     {
       "identifier": "https://doi.org/10.18311/jims/1987/21975",

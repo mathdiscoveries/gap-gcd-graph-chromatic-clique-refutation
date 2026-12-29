@@ -63,7 +63,11 @@ and open questions.
   minimizes the smallest element, giving upper bounds on the largest element, and exhaustive search
   confirms no smaller maximum exists). They are credited prior data, not a contribution of this work.
 - **Sibling arithmetic graph coloring:** On the sibling gcd-defined graph $B_n$
-  ($a \sim b \iff a \neq b \text{ and } \max(a,b)/\gcd(a,b) \le n$), see J. Grytczuk,
+  ($a \sim b \iff a \neq b \text{ and } \max(a,b)/\gcd(a,b) \le n$), see B. Bosek, M. Dębski,
+  J. Grytczuk, J. Sokół, M. Śleszyńska-Nowak, and W. Żelazny, *Graph coloring and Graham's greatest
+  common divisor problem*, *Discrete Math.* **341** (2018), 781–785,
+  doi:`10.1016/j.disc.2017.11.006` (original unread; its conjecture $\chi(B_n) = n$ for every
+  $n \ge 1$ is cited via the introduction of the Wang and Wang paper below); J. Grytczuk,
   *From the 1-2-3 conjecture to the Riemann hypothesis*, *European J. Combin.* **91** (2021), 103213,
   doi:`10.1016/j.ejc.2020.103213` (author's open-access preprint
   [arXiv:2003.02887](https://arxiv.org/abs/2003.02887) read in full, §3.3; published-edition
