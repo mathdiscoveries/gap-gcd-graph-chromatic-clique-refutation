@@ -12,17 +12,17 @@
     },
     {
       "path": "GapGcdGraph/receipt.json",
-      "source_sha256": "e32b960ee7d53c389311d8bd7ac71765ee9e0ecc3b6212d8bbedfcfa590af71d",
-      "source_lines": 541,
-      "reader_sha256": "27810ecbe913f509326ad0a3f9cef21544d5f67963b61c872bde06e0553f4edb",
-      "reader_lines": 424,
+      "source_sha256": "656d9062c38e997326c175eae4afcc5e98a211c14eb410ee596ed0dad41a2edf",
+      "source_lines": 544,
+      "reader_sha256": "6c70594101c53891f255354dbc312b42aebf9ad5551262124a26044fa1c72aa1",
+      "reader_lines": 425,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "437c8519cf09e8536627f75acc6208f563895b0eb4ed03a9adee723c993fa038",
+      "source_sha256": "68d7cfc438f5f7e427af0aae21ae79d317b04d6bbb2f0e89c28576fbb97a441b",
       "source_lines": 136,
-      "reader_sha256": "a15ee2cbcb497139237e4acfa955f369e399c669f9abbd8d4e282fe1cb9dbe28",
+      "reader_sha256": "17437238015fed1f6caa982f1ff2d04f0be9b7af8d08b0a161b43b53e9dd9ecf",
       "reader_lines": 138,
       "summary": "reader checksum note added"
     },
@@ -45,9 +45,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "12bb729805d783baa86e8e8bd28342ca508ae82f679bfdc432e886a21414e8a0",
+      "source_sha256": "0b7a3da4ae47abccf1b662a4a6c6c05e74756942584b8e1342d412da5efa4867",
       "source_lines": 218,
-      "reader_sha256": "7a1f3a093957b3b3acb1e8d29a0c280a7531d7b5b5675e0577674ed2ad73c762",
+      "reader_sha256": "39df370722d25e80d0345efdb42477f13fd7bf15a15c7748af099386de3e224d",
       "reader_lines": 218,
       "summary": "standalone reader metadata export"
     },

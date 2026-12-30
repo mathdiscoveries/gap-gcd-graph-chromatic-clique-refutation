@@ -4,7 +4,7 @@ Pure-kernel Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization refuting the Viz
 chromatic-clique bound $\chi(D_n) \le \omega(D_n) + 1$ for the Gap-GCD graph $D_n$ at $n = 14850$
 and proving the elementary two-adic valuation coloring bound $\chi(D_n) \le \lfloor \log_2 n \rfloor + 1$.
 
-> **Disclosure:** Generated and checked by AI systems. The package lists the models used in the workflow. It does not identify the model and version responsible for the original discovery or include raw prompt transcripts. No human mathematician has yet refereed the proof.
+> **Disclosure:** Generated and checked by AI systems. The package does not identify the model and version responsible for the original discovery or include raw prompt transcripts. No human mathematician has yet refereed the proof.
 
 ## Results (5 of 5 Compared Declarations)
 
