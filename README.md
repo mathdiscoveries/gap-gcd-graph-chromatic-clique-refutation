@@ -1,4 +1,4 @@
-# Disproof of `χ(D_n) ≤ ω(D_n) + 1` and Two-Adic Upper Bound for Gap-GCD Graphs `D_n` (`GapGcdGraph`)
+# Disproof of chi(D_n) <= omega(D_n) + 1 for Gap-GCD graphs D_n
 
 Pure-kernel Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization refuting the Vizing-type
 chromatic-clique bound $\chi(D_n) \le \omega(D_n) + 1$ for the Gap-GCD graph $D_n$ at $n = 14850$
